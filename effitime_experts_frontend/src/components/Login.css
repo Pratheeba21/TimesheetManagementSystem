@@ -1,0 +1,51 @@
+/* Login.css */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F4F4F9; /* Light background for the entire page */
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    text-align: center;
+    color: #d4d4d4; /* Primary color for high contrast against the light background */
+}
+
+form {
+    width: 300px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #FFFFFF; /* White background for the form */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+input[type="text"],
+input[type="password"] {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #CCCCCC; /* Light border color */
+    border-radius: 5px;
+    color: #201E43; /* Text color for better readability */
+}
+
+button {
+    background-color: #134B70; /* Secondary color from the palette */
+    color: #FFFFFF; /* White text for contrast */
+    border: none;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    font-size: 16px;
+    margin: 10px 0;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #1F8A8A; /* Darker shade for hover state */
+}
