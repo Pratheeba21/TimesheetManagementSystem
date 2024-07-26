@@ -36,6 +36,24 @@ function UpdateTimesheet() {
 
     const handleAddTimesheet = async (e) => {
         e.preventDefault();
+
+        const startTimeObj = new Date(`${date}T${startTime}`);
+        const endTimeObj = new Date(`${date}T${endTime}`);
+        const hours = (endTimeObj - startTimeObj) / (1000 * 60 * 60);
+
+        if (hours <= 0) {
+            alert("End time must be after start time");
+            return;
+        }
+
+        const dayTimesheets = timesheets.filter(t => t.date === date);
+        const totalHoursForDay = dayTimesheets.reduce((sum, t) => sum + parseFloat(t.total_hours), 0) + hours;
+
+        if (totalHoursForDay > 24) {
+            alert("Total hours for the day exceed 24 hours. Please adjust the times.");
+            return;
+        }
+
         try {
             await timesheetService.addTimesheet(empId, date, projectName, startTime, endTime, comments);
             loadTimesheets();
@@ -170,8 +188,6 @@ function UpdateTimesheet() {
                                     type="date"
                                     value={date}
                                     onChange={(e) => setDate(e.target.value)}
-                                    // Remove or adjust the min attribute to allow past dates
-                                    min=""
                                     max={new Date().toISOString().split('T')[0]}
                                     required
                                 />
@@ -219,13 +235,11 @@ function UpdateTimesheet() {
             {hoveredTimesheet && (
                 <div className="hover-popup" style={{ top: '50px', left: '50px' }}> {/* Adjust position as needed */}
                     <p>Date: {hoveredTimesheet.date}</p>
-                    <p>Employee ID: {hoveredTimesheet.emp_id}</p>
-                    <p>Employee Name: {hoveredTimesheet.emp_name}</p>
                     <p>Project: {hoveredTimesheet.project_name}</p>
                     <p>Start Time: {hoveredTimesheet.start_time}</p>
                     <p>End Time: {hoveredTimesheet.end_time}</p>
-                    <p>Comments: {hoveredTimesheet.comments}</p>
                     <p>Total Hours: {hoveredTimesheet.total_hours}</p>
+                    <p>Comments: {hoveredTimesheet.comments}</p>
                 </div>
             )}
         </div>
