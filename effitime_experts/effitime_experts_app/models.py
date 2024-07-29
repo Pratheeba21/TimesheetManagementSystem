@@ -16,4 +16,3 @@ class Timesheet(models.Model):
     total_hours = models.DecimalField(max_digits=5, decimal_places=2)
     lead_approval = models.CharField(max_length=20,choices=[ ('pending', 'pending'),('approved', 'approved'),('rejected', 'rejected')],default='pending')
     manager_approval = models.CharField(max_length=20,choices=[ ('pending', 'pending'),('approved', 'approved'),('rejected', 'rejected')],default='pending')
-

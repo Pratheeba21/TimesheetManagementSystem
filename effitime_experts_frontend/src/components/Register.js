@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import authService from '../services/authService';
 import { useNavigate } from 'react-router-dom';
 import './Register.css';
-
 function Register() {
     const [empId, setEmpId] = useState('');
     const [empName, setEmpName] = useState('');
@@ -25,7 +24,6 @@ function Register() {
         }
     };
 
-
     return (
         <div className="register-container">
             <h2>Register</h2>
@@ -40,5 +38,4 @@ function Register() {
         </div>
     );
 }
-
 export default Register;

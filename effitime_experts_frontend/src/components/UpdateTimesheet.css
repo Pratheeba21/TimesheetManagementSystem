@@ -214,12 +214,14 @@ body {
 /* Hover Popup Styles */
 .hover-popup {
     position: absolute;
-    background-color: #FFFFFF;
+    background-color: #06274f;
     border: 1px solid #DDDDDD;
     padding: 8px;
     box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
     z-index: 1000;
     font-size: 12px;
+    display:block;
+    color: #DDDDDD;
 }
 
 .hover-popup p {
@@ -228,4 +230,7 @@ body {
 
 .date-cell-container:hover .hover-popup {
     display: block;
+    top: 100%; /* Position below the date cell */
+    left: 50%;
+    transform: translateX(-50%);
 }

@@ -53,12 +53,13 @@ class LoginView(APIView):
                 return Response({"error": "Invalid password"}, status=status.HTTP_400_BAD_REQUEST)
         except Employee.DoesNotExist:
             return Response({"error": "Employee not found"}, status=status.HTTP_404_NOT_FOUND)
-
-
 class TimesheetView(APIView):
     def get(self, request):
+        
         emp_id = request.query_params.get('emp')
+        print(emp_id)
         if emp_id:
+            
             timesheets = Timesheet.objects.filter(emp_id=emp_id)
         else:
             timesheets = Timesheet.objects.all()

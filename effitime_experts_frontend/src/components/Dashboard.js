@@ -65,7 +65,7 @@ const Dashboard = () => {
     return (
         <div className="dashboard-container">
             <div className="dashboard-content">
-                <h1>Welcome! {employee ? employee.emp_name : 'Loading...'}</h1>
+                <h1>Welcome, {employee ? employee.emp_name : 'Loading...'}</h1>
                 <p>Employee ID: {empId}</p>
                 <p>Your Total Leave days of this Month: {leaveDays}</p>
             </div>
