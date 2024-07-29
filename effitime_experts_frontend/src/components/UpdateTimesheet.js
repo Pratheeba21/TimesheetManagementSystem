@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import timesheetService from '../services/timesheetService';
 import './UpdateTimesheet.css';
 
@@ -14,8 +14,7 @@ function UpdateTimesheet() {
     const [hoveredTimesheet, setHoveredTimesheet] = useState(null);
     const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
     const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
-    const location = useLocation();
-    const empId = location.state?.empId || '';
+    const { empId } = useAuth(); // Get empId from context
 
     useEffect(() => {
         if (empId) {
@@ -72,12 +71,6 @@ function UpdateTimesheet() {
         return color;
     };
 
-    const getYesterdayDate = () => {
-        const today = new Date();
-        today.setDate(today.getDate() - 1);
-        return today.toISOString().split('T')[0];
-    };
-
     const handlePrevMonth = () => {
         setCurrentMonth(prevMonth => prevMonth === 0 ? 11 : prevMonth - 1);
         setCurrentYear(prevYear => currentMonth === 0 ? prevYear - 1 : prevYear);
@@ -103,7 +96,7 @@ function UpdateTimesheet() {
                     const dateString = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(dayCount).padStart(2, '0')}`;
                     const dayTimesheets = timesheets.filter(t => t.date === dateString);
                     const isFutureDate = new Date(dateString) >= new Date().setHours(0, 0, 0, 0);
-                    const isSunday = j === 0; // Check if it's Sunday (0 is Sunday)
+                    const isSunday = j === 0;
 
                     week.push(
                         <td key={`${i}-${j}`} className="calendar-cell date-cell-container">

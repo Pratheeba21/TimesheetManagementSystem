@@ -1,17 +1,17 @@
-/* UpdateTimesheet.css */
-
 /* General Styles */
-body{
+body {
     background-color: #081028;
-
 }
+
 .update-timesheet {
     font-family: Arial, sans-serif;
     color: #201E43;
     padding: 20px;
     background-color: #081028; /* Light background for the entire page */
+    margin-left: 250px; /* Adjust this value according to the sidebar width */
 }
 
+/* Header Styles */
 .header {
     display: flex;
     justify-content: space-between;
@@ -23,6 +23,7 @@ body{
     border-radius: 8px;
 }
 
+/* Month Navigation Styles */
 .month-navigation {
     display: flex;
     align-items: center;
@@ -50,6 +51,7 @@ body{
     box-shadow: 0 0 0 3px rgba(0, 141, 139, 0.3); /* Subtle focus ring */
 }
 
+/* Calendar Table Styles */
 .calendar-table {
     width: 80%;
     max-width: 900px;
@@ -74,6 +76,7 @@ body{
     font-size: 12px;
 }
 
+/* Date Cell Styles */
 .date-cell-container {
     position: relative;
     padding: 4px; /* Padding inside the cell container */

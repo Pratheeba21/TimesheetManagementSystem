@@ -3,7 +3,6 @@ import authService from '../services/authService';
 import { useNavigate } from 'react-router-dom';
 import './Register.css';
 
-
 function Register() {
     const [empId, setEmpId] = useState('');
     const [empName, setEmpName] = useState('');
@@ -11,7 +10,6 @@ function Register() {
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const navigate = useNavigate();
-
     const handleRegister = async (e) => {
         e.preventDefault();
         if (password !== confirmPassword) {
@@ -27,8 +25,9 @@ function Register() {
         }
     };
 
+
     return (
-        <div>
+        <div className="register-container">
             <h2>Register</h2>
             <form onSubmit={handleRegister}>
                 <input type="text" placeholder="Employee ID" value={empId} onChange={(e) => setEmpId(e.target.value)} required />
