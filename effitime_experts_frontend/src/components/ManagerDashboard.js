@@ -4,7 +4,6 @@ import axios from 'axios';
 const ManagerDashboard = () => {
     const [timesheets, setTimesheets] = useState([]);
     const userId = localStorage.getItem('userId');
-
     useEffect(() => {
         const fetchTimesheets = async () => {
             const res = await axios.get('/api/timesheets');
