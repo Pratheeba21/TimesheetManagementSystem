@@ -16,7 +16,7 @@ const authService = {
         return axios.post(API_URL + 'login/', {
             emp_id: empId,
             password: password,
-        });
+        }).then(response => response.data);
     }
 };
 

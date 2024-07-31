@@ -28,6 +28,4 @@ const timesheetService = {
     }
 };
 
-
 export default timesheetService;
-

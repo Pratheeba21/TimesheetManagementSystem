@@ -1,9 +1,17 @@
 from django.contrib import admin
 from .models import Employee, Timesheet
+from django.contrib.auth.hashers import make_password
 
+# class EmployeeAdmin(admin.ModelAdmin):
+#     list_display = ('emp_id', 'emp_name', 'email_id')
+#     search_fields = ('emp_id', 'emp_name', 'email_id')
 class EmployeeAdmin(admin.ModelAdmin):
-    list_display = ('emp_id', 'emp_name', 'email_id')
+    list_display = ('emp_id', 'emp_name', 'email_id', 'joining_date', 'timestamp', 'person_status')
     search_fields = ('emp_id', 'emp_name', 'email_id')
+    def save_model(self, request, obj, form, change):
+        if 'password' in form.changed_data:
+            obj.password = make_password(obj.password)
+        super().save_model(request, obj, form, change)
 
 class TimesheetAdmin(admin.ModelAdmin):
     list_display = ('emp', 'date', 'project_name', 'start_time', 'end_time', 'total_hours','lead_approval','manager_approval')

@@ -12,9 +12,13 @@ function ViewTimesheet() {
     }, []);
 
     const loadTimesheets = async () => {
-        const response = await timesheetService.getTimesheets();
-        setTimesheets(response.data);
-        setFilteredTimesheets(response.data);
+        try {
+            const response = await timesheetService.getTimesheets();  // Adjust this as needed if empId is required
+            setTimesheets(response.data);
+            setFilteredTimesheets(response.data);
+        } catch (error) {
+            console.error("Error loading timesheets:", error);
+        }
     };
 
     const handleDateChange = (e) => {
@@ -47,6 +51,8 @@ function ViewTimesheet() {
                             <th>End Time</th>
                             <th>Total Hours</th>
                             <th>Comments</th>
+                            <th>Lead Approval</th>
+                            <th>Manager Approval</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -59,6 +65,8 @@ function ViewTimesheet() {
                                 <td>{entry.end_time}</td>
                                 <td>{entry.total_hours}</td>
                                 <td>{entry.comments}</td>
+                                <td>{entry.lead_approval}</td> {/* Lead Approval Status */}
+                                <td>{entry.manager_approval}</td> {/* Manager Approval Status */}
                             </tr>
                         ))}
                     </tbody>
