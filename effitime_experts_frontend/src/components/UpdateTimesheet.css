@@ -53,10 +53,10 @@ body {
 
 /* Calendar Table Styles */
 .calendar-table {
-    width: 80%;
-    max-width: 900px;
+    width: calc(100% - 40px); /* Adjust width to fit within the page */
+    max-width: 900px; /* Maximum width */
     border-collapse: collapse;
-    margin: 0 auto;
+    margin: 20px auto; /* Center table horizontally and add space from top and bottom */
     background-color: #FFFFFF; /* Table background color */
     border: 1px solid #CCCCCC; /* Border color */
     border-radius: 8px;
@@ -76,10 +76,23 @@ body {
     font-size: 12px;
 }
 
+/* Adjust the width of the "Sun" column */
+.calendar-table th:nth-child(1),
+.calendar-table td:nth-child(1) {
+    width: 130px; /* Reduce width for "Sun" column */
+}
+
+/* Equal width for all columns except "Sun" */
+.calendar-table th:not(:first-child),
+.calendar-table td:not(:first-child) {
+    width: calc((100% - 100px) / 6); /* Adjust for 6 columns */
+}
+
 /* Date Cell Styles */
 .date-cell-container {
     position: relative;
     padding: 4px; /* Padding inside the cell container */
+    overflow: hidden; /* Ensure plus button is centered within the cell */
 }
 
 .date-cell {
@@ -89,57 +102,75 @@ body {
     border-radius: 4px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
+/* Adjust the position of the date number */
 .date-number {
-    font-size: 14px;
+    font-size: 10px;
     font-weight: bold;
-    color: #201E43; /* Text color for date number */
+    color: rgba(32, 30, 67, 0.3); /* Reduced opacity for date number */
+    position: absolute;
+    top: 4px;
+    right: 4px;
 }
 
 .timesheet-circles {
+    position: absolute;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 3px;
+    left: 4px; /* Position circles on the left side */
+    top: 50%; /* Center vertically */
+    transform: translateY(-50%); /* Center vertically */
 }
 
+/* Smaller size for the background circle */
 .total-hours-circle {
-    width: 20px;
-    height: 20px;
+    width: 15px;
+    height: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
     color: #FFFFFF;
-    font-size: 10px;
+    font-size: 10px; /* Smaller font size */
     font-weight: bold;
     cursor: pointer;
     transition: background-color 0.3s;
+    background-color: #508C9B; /* Set background color for circles */
 }
 
-.total-hours-circle:hover {
-    opacity: 0.8;
+/* Ensure hour circles do not overlap with the plus button area */
+.date-cell {
+    position: relative;
+    padding: 4px;
+    overflow: hidden;
 }
 
+.date-cell .plus-button {
+    z-index: 10; /* Ensure plus button is on top */
+}
+
+.date-cell .timesheet-circles {
+    z-index: 5; /* Ensure circles are below the plus button */
+}
+
+/* Ensure the plus button is placed centrally */
 .plus-button {
     position: absolute;
-    bottom: 5px;
-    right: 5px;
-    background-color: #508C9B;
-    color: #FFFFFF;
+    color: #000000; /* Change plus symbol color to black */
     border: none;
-    border-radius: 50%;
-    width: 20px;
-    height: 20px;
-    font-size: 14px;
+    font-size: 20px; /* Adjust font size for better visibility */
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-}
-
-.plus-button:hover {
-    background-color: #1F8A8A; /* Darker shade on hover */
+    background: none; /* Remove background circle */
+    box-shadow: none; /* Remove any box shadow */
+    z-index: 10; /* Ensure plus button is on top */
 }
 
 /* Popup Styles */
@@ -154,15 +185,22 @@ body {
     padding: 15px;
     z-index: 1000;
     display: none;
+    width: 300px; /* Increased width for balanced space */
+    box-sizing: border-box; /* Ensure padding is included in width */
 }
 
 .popup.show {
     display: block;
 }
+.date-cell.locked {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
 
 .popup-content {
     display: flex;
     flex-direction: column;
+    padding-right: 10px;
 }
 
 .popup-content h3 {
@@ -211,26 +249,44 @@ body {
     background-color: #CCCCCC;
 }
 
-/* Hover Popup Styles */
 .hover-popup {
-    position: absolute;
-    background-color: #06274f;
-    border: 1px solid #DDDDDD;
-    padding: 8px;
-    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #EEEEEE;
+    padding: 10px;
+    border-radius: 5px;
+    border-style:groove;
+    border-color: #201E43;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     z-index: 1000;
-    font-size: 12px;
-    display:block;
-    color: #DDDDDD;
 }
 
 .hover-popup p {
-    margin: 4px 0;
+    margin-bottom: 5px;
 }
 
 .date-cell-container:hover .hover-popup {
     display: block;
-    top: 100%; /* Position below the date cell */
-    left: 50%;
-    transform: translateX(-50%);
+}
+
+.month-year-selector {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.month-selector,
+.year-selector {
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 5px;
+    background-color: #508C9B; /* Background color matching the button text color */
+    color: #ffffff; /* Text color matching the button background */
+    cursor: pointer;
+}
+
+.month-selector:focus,
+.year-selector:focus {
+    outline: none;
 }

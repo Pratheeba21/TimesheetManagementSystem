@@ -20,7 +20,6 @@ function UpdateTimesheet() {
     useEffect(() => {
         if (empId) {
             loadTimesheets();
-            // loadProjects();
         } else {
             alert('Employee ID not found');
         }
@@ -34,16 +33,6 @@ function UpdateTimesheet() {
             alert("Error loading timesheets");
         }
     };
-
-    // const loadProjects = async () => {
-    //     try {
-    //         const response = await fetch('/api/projects/'); // Adjust the API endpoint if needed
-    //         const data = await response.json();
-    //         setProjects(data);
-    //     } catch (error) {
-    //         alert("Error loading projects");
-    //     }
-    // };
 
     const handleAddTimesheet = async (e) => {
         e.preventDefault();
@@ -159,8 +148,31 @@ function UpdateTimesheet() {
     return (
         <div className="update-timesheet">
             <div className="header">
-                <h3>{`${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`}</h3>
-                <p>Employee ID: {empId}</p>
+                <div className="month-year-selector">
+                    <select
+                        className="month-selector"
+                        value={currentMonth}
+                        onChange={(e) => setCurrentMonth(Number(e.target.value))}
+                    >
+                        {Array.from({ length: 12 }, (_, i) => (
+                            <option key={i} value={i}>
+                                {new Date(0, i).toLocaleString('default', { month: 'long' })}
+                            </option>
+                        ))}
+                    </select>
+                    <select
+                        className="year-selector"
+                        value={currentYear}
+                        onChange={(e) => setCurrentYear(Number(e.target.value))}
+                    >
+                        {Array.from({ length: 5 }, (_, i) => (
+                            <option key={i} value={currentYear - 2 + i}>
+                                {currentYear - 2 + i}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+                
                 <div className="month-navigation">
                     <button onClick={handlePrevMonth}>Previous</button>
                     <button onClick={handleNextMonth}>Next</button>
@@ -199,18 +211,12 @@ function UpdateTimesheet() {
                             </label>
                             {/* <label>
                                 Project Name:
-                                <select
+                                <input
+                                    type="text"
                                     value={projectName}
                                     onChange={(e) => setProjectName(e.target.value)}
                                     required
-                                >
-                                    <option value="">Select a project</option>
-                                    {projects.map(project => (
-                                        <option key={project.id} value={project.project_name}>
-                                            {project.project_name}
-                                        </option>
-                                    ))}
-                                </select>
+                                />
                             </label> */}
                             <label>
                                 Start Time:
@@ -248,7 +254,6 @@ function UpdateTimesheet() {
                     <p>Date: {hoveredTimesheet.date}</p>
                     <p>Start Time: {hoveredTimesheet.start_time}</p>
                     <p>End Time: {hoveredTimesheet.end_time}</p>
-                    <p>Total Hours: {hoveredTimesheet.total_hours}</p>
                     <p>Comments: {hoveredTimesheet.comments}</p>
                 </div>
             )}

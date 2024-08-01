@@ -67,7 +67,7 @@ function ViewTimesheet() {
                     <thead>
                         <tr>
                             <th>Date</th>
-                            <th>Employee ID</th>
+                            {/* <th>Employee ID</th> */}
                             <th>Employee Name</th>
                             <th>Project Name</th>
                             <th>Start Time</th>
@@ -84,7 +84,7 @@ function ViewTimesheet() {
                         {filteredTimesheets.map((entry, idx) => (
                             <tr key={idx}>
                                 <td>{entry.date}</td>
-                                <td>{entry.emp_id}</td>
+                                {/* <td>{entry.emp_id}</td> */}
                                 <td>{entry.emp_name}</td>
                                 <td>{entry.project_name}</td>
                                 <td>{entry.start_time}</td>
