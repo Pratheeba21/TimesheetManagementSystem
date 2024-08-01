@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import './LeadPage.css'; // Add appropriate styling
+import { FaSignOutAlt } from 'react-icons/fa'; // Import the logout icon
 
 const LeadPage = () => {
     const [timesheets, setTimesheets] = useState([]);
     const [filteredTimesheets, setFilteredTimesheets] = useState([]);
     const [selectedDate, setSelectedDate] = useState(null);
+    const [employeeId, setEmployeeId] = useState(''); // State for Employee ID filter
 
     useEffect(() => {
         fetchTimesheets();
@@ -33,17 +35,51 @@ const LeadPage = () => {
     };
 
     const handleDateChange = (e) => {
-        const date = new Date(e.target.value);
-        const formattedDate = date.toISOString().split('T')[0];
-        setSelectedDate(formattedDate);
+        const dateValue = e.target.value;
+        const date = new Date(dateValue);
 
-        const filtered = timesheets.filter(t => t.date === formattedDate);
+        // Check if the date is valid
+        if (!isNaN(date.getTime())) {
+            const formattedDate = date.toISOString().split('T')[0];
+            setSelectedDate(formattedDate);
+
+            filterTimesheets(employeeId, formattedDate);
+        } else {
+            console.error('Invalid date value:', dateValue);
+        }
+    };
+
+    const handleEmployeeIdChange = (e) => {
+        const id = e.target.value;
+        setEmployeeId(id);
+
+        filterTimesheets(id, selectedDate);
+    };
+
+    const filterTimesheets = (id, date) => {
+        const filtered = timesheets.filter(t => 
+            (!date || t.date === date) &&
+            (!id || t.emp_id === id)
+        );
         setFilteredTimesheets(filtered);
     };
 
     const handleShowAll = () => {
         setSelectedDate(null);
+        setEmployeeId('');
         setFilteredTimesheets(timesheets);
+    };
+
+    const handleLogout = () => {
+        console.log('Logging out...');
+        localStorage.removeItem('token'); // Clear authentication token
+        localStorage.removeItem('empId');
+        window.location.href = '/login'; // Redirect to login page
+    };
+
+    const formatTimestamp = (timestamp) => {
+        const date = new Date(timestamp);
+        return `${date.toISOString().split('T')[0]} ${date.toTimeString().split(' ')[0]}`;
     };
 
     const renderTimesheetDetails = () => {
@@ -62,8 +98,10 @@ const LeadPage = () => {
                             <th>Start Time</th>
                             <th>End Time</th>
                             <th>Total Hours</th>
+                            <th>Timestamp</th> {/* New column for timestamp */}
                             <th>Comments</th>
                             <th>Lead Approval</th>
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -76,6 +114,7 @@ const LeadPage = () => {
                                 <td>{timesheet.start_time}</td>
                                 <td>{timesheet.end_time}</td>
                                 <td>{timesheet.total_hours}</td>
+                                <td>{formatTimestamp(timesheet.timestamp)}</td> {/* Format and display timestamp */}
                                 <td>{timesheet.comments}</td>
                                 <td>
                                     {timesheet.lead_approval === 'pending' ? (
@@ -87,6 +126,7 @@ const LeadPage = () => {
                                         timesheet.lead_approval
                                     )}
                                 </td>
+                            
                             </tr>
                         ))}
                     </tbody>
@@ -96,14 +136,28 @@ const LeadPage = () => {
     };
 
     return (
-        <div className="lead-page-container">
+        <div className="leadpage-container">
             <h1>Hello, Lead</h1>
-            <div className="date-selector">
-                <input
-                    type="date"
-                    onChange={handleDateChange}
-                />
-                <button onClick={handleShowAll}>Show All</button>
+            <button className="logoutbutton" onClick={handleLogout}>
+                <FaSignOutAlt /> {/* Logout icon */}
+            </button>
+            <div className="filter-container">
+                <div className="filter-box">
+                    <input
+                        id="employee-id"
+                        type="text"
+                        value={employeeId}
+                        onChange={handleEmployeeIdChange}
+                        placeholder="Enter Employee ID"
+                    />
+                </div>
+                <div className="date-selector">
+                    <input
+                        type="date"
+                        onChange={handleDateChange}
+                    />
+                    <button onClick={handleShowAll}>Show All</button>
+                </div>
             </div>
             {renderTimesheetDetails()}
         </div>

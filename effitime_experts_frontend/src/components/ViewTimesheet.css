@@ -7,7 +7,6 @@ body {
     width: 80%;
     margin: 0 auto;
     padding: 20px;
-    background-color: #FFFFFF; /* Background color for container */
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     margin-left: 250px; /* Adjust this value according to the sidebar width */
@@ -15,7 +14,7 @@ body {
 
 /* Heading */
 h2 {
-    color: #201E43; /* Match heading color with UpdateTimesheet */
+    color: #ffffff; /* Match heading color with UpdateTimesheet */
     margin-bottom: 20px;
 }
 
@@ -48,31 +47,35 @@ h2 {
 }
 
 /* Timesheet Details Table */
-.timesheet-details {
+.timesheet-detailss {
     margin-top: 20px;
+    font-size: smaller;
 }
-
-.timesheet-details table {
+.timesheet-detailss h3{
+    color: #EEEEEE;
+}
+.timesheet-detailss table {
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 20px;
+    background-color: #EEEEEE;
 }
 
-.timesheet-details th, .timesheet-details td {
+.timesheet-detailss th, .timesheet-detailss td {
     border: 1px solid #EEEEEE; /* Border color to match UpdateTimesheet */
     text-align: left;
     padding: 8px;
 }
 
-.timesheet-details th {
+.timesheet-detailss th {
     background-color: #201E43; /* Header background color */
     color: #FFFFFF;
 }
 
-.timesheet-details tr:nth-child(even) {
+.timesheet-detailss tr:nth-child(even) {
     background-color: #F9F9F9; /* Alternate row color */
 }
 
-.timesheet-details tr:hover {
+.timesheet-detailss tr:hover {
     background-color: #E0E0E0; /* Hover color to be consistent with UpdateTimesheet */
 }

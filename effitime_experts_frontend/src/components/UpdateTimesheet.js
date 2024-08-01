@@ -5,6 +5,7 @@ import './UpdateTimesheet.css';
 
 function UpdateTimesheet() {
     const [timesheets, setTimesheets] = useState([]);
+    const [projects, setProjects] = useState([]);
     const [date, setDate] = useState('');
     const [projectName, setProjectName] = useState('');
     const [startTime, setStartTime] = useState('');
@@ -19,6 +20,7 @@ function UpdateTimesheet() {
     useEffect(() => {
         if (empId) {
             loadTimesheets();
+            // loadProjects();
         } else {
             alert('Employee ID not found');
         }
@@ -32,6 +34,16 @@ function UpdateTimesheet() {
             alert("Error loading timesheets");
         }
     };
+
+    // const loadProjects = async () => {
+    //     try {
+    //         const response = await fetch('/api/projects/'); // Adjust the API endpoint if needed
+    //         const data = await response.json();
+    //         setProjects(data);
+    //     } catch (error) {
+    //         alert("Error loading projects");
+    //     }
+    // };
 
     const handleAddTimesheet = async (e) => {
         e.preventDefault();
@@ -185,15 +197,21 @@ function UpdateTimesheet() {
                                     required
                                 />
                             </label>
-                            <label>
+                            {/* <label>
                                 Project Name:
-                                <input
-                                    type="text"
+                                <select
                                     value={projectName}
                                     onChange={(e) => setProjectName(e.target.value)}
                                     required
-                                />
-                            </label>
+                                >
+                                    <option value="">Select a project</option>
+                                    {projects.map(project => (
+                                        <option key={project.id} value={project.project_name}>
+                                            {project.project_name}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label> */}
                             <label>
                                 Start Time:
                                 <input
@@ -217,18 +235,17 @@ function UpdateTimesheet() {
                                 <textarea
                                     value={comments}
                                     onChange={(e) => setComments(e.target.value)}
-                                ></textarea>
+                                />
                             </label>
-                            <button type="submit">Save</button>
-                            <button type="button" onClick={() => setShowPopup(false)}>Cancel</button>
+                            <button type="submit">Add Entry</button>
+                            <button type="button" onClick={() => setShowPopup(false)}>Close</button>
                         </form>
                     </div>
                 </div>
             )}
             {hoveredTimesheet && (
-                <div className="hover-popup" style={{ top: '50px', left: '50px' }}> {/* Adjust position as needed */}
+                <div className="hover-popup">
                     <p>Date: {hoveredTimesheet.date}</p>
-                    <p>Project: {hoveredTimesheet.project_name}</p>
                     <p>Start Time: {hoveredTimesheet.start_time}</p>
                     <p>End Time: {hoveredTimesheet.end_time}</p>
                     <p>Total Hours: {hoveredTimesheet.total_hours}</p>

@@ -4,7 +4,6 @@ import Sidebar from './components/Sidebar';
 import Dashboard from './components/Dashboard';
 import UpdateTimesheet from './components/UpdateTimesheet';
 import ViewTimesheet from './components/ViewTimesheet';
-// import Register from './components/Register';
 import Login from './components/Login';
 import LeadPage from './components/LeadPage';
 import ManagerPage from './components/ManagerPage';
@@ -27,15 +26,14 @@ const Content = () => {
     const { empId } = useAuth();
     const location = useLocation();
 
-    const showSidebar = empId && location.pathname !== '/lead' && location.pathname !== '/manager';
+    const showSidebar = empId && !['/lead', '/manager'].includes(location.pathname);
 
     return (
         <>
             {showSidebar && <Sidebar />}
             <div className={showSidebar ? 'content' : ''}>
                 <Routes>
-                    <Route path="/" element={<Navigate to="/login" />} />
-                    {/* <Route path="/register" element={<Register />} /> */}
+                    <Route path="/" element={<Navigate to={empId ? "/dashboard" : "/login"} />} />
                     <Route path="/login" element={<Login />} />
                     {empId && (
                         <>

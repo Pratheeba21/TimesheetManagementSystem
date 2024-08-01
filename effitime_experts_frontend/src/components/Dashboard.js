@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import './Dashboard.css';
 
@@ -11,35 +11,29 @@ const Dashboard = () => {
     const today = new Date();
     today.setHours(0, 0, 0, 0); // Set time to the start of the day for accurate comparison
 
-    useEffect(() => {
-        if (empId) {
-            fetchEmployeeDetails();
-            fetchTimesheets();
-        } else {
-            alert('Employee ID not found');
-        }
-    }, [empId]);
-
-    const fetchEmployeeDetails = async () => {
+    // Memoize fetchEmployeeDetails function
+    const fetchEmployeeDetails = useCallback(async () => {
         try {
-            const response = await fetch(`http://127.0.0.1:8000/api/timesheet/?emp=${empId}`);
+            const response = await fetch(`http://127.0.0.1:8000/api/employee/${empId}/`);
             if (response.ok) {
-                const data = await response.json();
-                setEmployee(data);
+                const employeeData = await response.json();
+                setEmployee(employeeData);
+                fetchTimesheets(employeeData.joining_date);
             } else {
                 alert('Error fetching employee details');
             }
         } catch (error) {
             alert('Error fetching employee details');
         }
-    };
+    }, [empId]);
 
-    const fetchTimesheets = async () => {
+    // Fetch timesheets based on employee ID and current month/year
+    const fetchTimesheets = async (joiningDate) => {
         try {
             const response = await fetch(`http://127.0.0.1:8000/api/timesheet/?emp=${empId}&month=${currentMonth + 1}&year=${currentYear}`);
             if (response.ok) {
-                const data = await response.json();
-                calculateLeaveDays(data);
+                const timesheetData = await response.json();
+                calculateLeaveDays(timesheetData, joiningDate);
             } else {
                 alert('Error fetching timesheets');
             }
@@ -48,19 +42,31 @@ const Dashboard = () => {
         }
     };
 
-    const calculateLeaveDays = (timesheets) => {
+    // Calculate leave days based on timesheets and joining date
+    const calculateLeaveDays = (timesheets, joiningDate) => {
+        const joining = new Date(joiningDate);
+        const startDay = (joining.getMonth() === currentMonth && joining.getFullYear() === currentYear) ? joining.getDate() : 1;
         const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
         const updatedDates = timesheets.map(ts => new Date(ts.date).getDate());
-        
-        // Calculate leave days excluding today
-        const leaveDaysCount = Array.from({ length: daysInMonth }, (_, i) => i + 1)
+
+        const leaveDaysCount = Array.from({ length: daysInMonth - startDay + 1 }, (_, i) => i + startDay)
             .filter(day => {
                 const date = new Date(currentYear, currentMonth, day);
-                return date < today && !updatedDates.includes(day);
+                const isSunday = date.getDay() === 0;
+                return date < today && !updatedDates.includes(day) && !isSunday;
             }).length;
-        
+
         setLeaveDays(leaveDaysCount);
     };
+
+    // useEffect to fetch employee details when empId changes
+    useEffect(() => {
+        if (empId) {
+            fetchEmployeeDetails();
+        } else {
+            alert('Employee ID not found');
+        }
+    }, [empId, fetchEmployeeDetails]); // Dependency array includes empId and fetchEmployeeDetails
 
     return (
         <div className="dashboard-container">
