@@ -4,7 +4,7 @@ body {
 }
 
 .view-timesheet-container {
-    width: 80%;
+    width: 75%;
     margin: 0 auto;
     padding: 20px;
     border-radius: 8px;
@@ -49,13 +49,13 @@ h2 {
 /* Timesheet Details Table */
 .timesheet-detailss {
     margin-top: 20px;
-    font-size: smaller;
+    font-size: small;
 }
 .timesheet-detailss h3{
     color: #EEEEEE;
 }
 .timesheet-detailss table {
-    width: 100%;
+    width: 105%;
     border-collapse: collapse;
     margin-bottom: 20px;
     background-color: #EEEEEE;
