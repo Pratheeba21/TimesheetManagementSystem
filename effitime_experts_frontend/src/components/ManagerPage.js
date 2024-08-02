@@ -4,6 +4,7 @@ import './ManagerPage.css'; // Ensure correct path for styling
 import { FaSignOutAlt } from 'react-icons/fa'; // Import the logout icon
 
 const ManagerPage = () => {
+    document.title='Manager Page';
     const [timesheets, setTimesheets] = useState([]);
     const [filteredTimesheets, setFilteredTimesheets] = useState([]);
     const [selectedDate, setSelectedDate] = useState(null);

@@ -142,6 +142,14 @@ body {
     transition: background-color 0.3s;
     background-color: #508C9B; /* Set background color for circles */
 }
+.date-cell.locked {
+    background-color: #e0e0e0; /* Light gray background */
+    color: #a0a0a0; /* Gray text color */
+    cursor: not-allowed;
+    border: 1px solid #b0b0b0; /* Light border to further differentiate */
+    font-weight: bold; /* Bold text to stand out */
+}
+
 
 /* Ensure hour circles do not overlap with the plus button area */
 .date-cell {
@@ -161,9 +169,10 @@ body {
 /* Ensure the plus button is placed centrally */
 .plus-button {
     position: absolute;
-    color: #000000; /* Change plus symbol color to black */
+    color: rgba(0, 0, 0, 0.1); /* Change plus symbol color to black */
     border: none;
-    font-size: 20px; /* Adjust font size for better visibility */
+    font-weight:lighter;
+    font-size: 40px; /* Adjust font size for better visibility */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -289,4 +298,14 @@ body {
 .month-selector:focus,
 .year-selector:focus {
     outline: none;
+}
+/* Today's Date Cell */
+.date-cell-container.today .date-cell {
+    background-color: #e5e5e5; /* Light pink background for today's date */
+}
+
+/* Upcoming Dates Cell */
+.date-cell-container.upcoming .date-cell {
+    background-color: #e5e5e5; /* Light blue background for upcoming dates */
+
 }

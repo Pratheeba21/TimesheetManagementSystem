@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import './Dashboard.css';
 
 const Dashboard = () => {
+    document.title='Dashboard';
     const [employee, setEmployee] = useState(null);
     const [leaveDays, setLeaveDays] = useState(0);
     const { empId } = useAuth();

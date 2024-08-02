@@ -4,6 +4,7 @@ import './LeadPage.css'; // Add appropriate styling
 import { FaSignOutAlt } from 'react-icons/fa'; // Import the logout icon
 
 const LeadPage = () => {
+    document.title='Lead Dasboard';
     const [timesheets, setTimesheets] = useState([]);
     const [filteredTimesheets, setFilteredTimesheets] = useState([]);
     const [selectedDate, setSelectedDate] = useState(null);

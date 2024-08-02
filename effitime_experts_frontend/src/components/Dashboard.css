@@ -1,8 +1,9 @@
 /* src/components/Dashboard.css */
+
 .dashboard-container {
   margin-left: 250px; /* Adjust this value to match the width of your sidebar */
   padding: 20px;
-  background-color: #EEEEEE; /* Background color for the content area */
+  background-color:  #081028; /* Background color for the content area */
   min-height: 100vh; /* Ensure full height to cover viewport */
   display: flex;
   justify-content: center; /* Center horizontally */
