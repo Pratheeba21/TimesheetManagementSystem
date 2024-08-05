@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import authService from "../services/authService";
 import "./Login.css";
-
 const Login = () => {
   const [empId, setEmpId] = useState("");
   const [password, setPassword] = useState("");
@@ -11,7 +10,6 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
-
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -20,7 +18,7 @@ const Login = () => {
       const response = await authService.login(empId, password);
       login(empId);
       if (response.person_status === "Employee") {
-        navigate("/employee-home", { state: { empId } });
+        navigate("/dashboard", { state: { empId } });
       } else if (response.person_status === "Lead") {
         navigate("/lead", { state: { empId } });
       } else if (response.person_status === "Manager") {
@@ -32,7 +30,6 @@ const Login = () => {
       setLoading(false);
     }
   };
-
   return (
     <div className="login-page">
       <div className="login-container">
@@ -70,5 +67,4 @@ const Login = () => {
     </div>
   );
 };
-
 export default Login;

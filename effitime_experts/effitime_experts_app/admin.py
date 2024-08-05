@@ -12,12 +12,12 @@ class EmployeeAdmin(admin.ModelAdmin):
         super().save_model(request, obj, form, change)
 
 class TimesheetAdmin(admin.ModelAdmin):
-    list_display = ('emp', 'date', 'project_name', 'start_time', 'end_time', 'total_hours', 'timestamp', 'lead_approval', 'manager_approval')
+    list_display = ('emp', 'date', 'project_name','project_module', 'start_time', 'end_time', 'total_hours', 'timestamp', 'lead_approval', 'manager_approval')
     list_filter = ('date', 'project_name', 'emp')
     search_fields = ('project_name', 'emp__emp_name', 'emp__emp_id')
 
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ('emp', 'project_name', 'project_module', 'status', 'timestamp')
+    list_display = ('emp', 'project_name', 'status', 'timestamp')
     list_filter = ('status', 'emp')
     search_fields = ('project_name', 'emp__emp_name', 'emp__emp_id')
 

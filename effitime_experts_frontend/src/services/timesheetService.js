@@ -28,11 +28,12 @@ const API_URL = 'http://localhost:8000/api/timesheet/';
 //     }
 // };
 const timesheetService = {
-    addTimesheet: (empId, date, projectName, startTime, endTime, comments) => {
+    addTimesheet: (empId, date, projectName,projectModule,startTime, endTime, comments) => {
         return axios.post(API_URL, {
             emp: empId,
             date: date,
             project_name: projectName,
+            project_module:projectModule,
             start_time: startTime,
             end_time: endTime,
             comments: comments,
@@ -54,6 +55,13 @@ const timesheetService = {
     getProjects: (empId) => {
         return axios.get('http://localhost:8000/api/projects/', {
             params: { emp_id: empId },
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+    },
+    getModules: (projectId) => {
+        return axios.get(`http://localhost:8000/api/modules/${projectId}/`, {
             headers: {
                 'Accept': 'application/json'
             }

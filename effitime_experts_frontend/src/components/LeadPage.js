@@ -4,7 +4,7 @@ import './LeadPage.css'; // Add appropriate styling
 import { FaSignOutAlt } from 'react-icons/fa'; // Import the logout icon
 
 const LeadPage = () => {
-    document.title='Lead Dasboard';
+    document.title = 'Lead Dashboard';
     const [timesheets, setTimesheets] = useState([]);
     const [filteredTimesheets, setFilteredTimesheets] = useState([]);
     const [selectedDate, setSelectedDate] = useState(null);
@@ -17,8 +17,9 @@ const LeadPage = () => {
     const fetchTimesheets = async () => {
         try {
             const response = await axios.get('http://localhost:8000/api/lead-timesheets/');
-            setTimesheets(response.data);
-            setFilteredTimesheets(response.data);
+            const sortedData = response.data.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            setTimesheets(sortedData);
+            setFilteredTimesheets(sortedData);
         } catch (error) {
             console.error('Error fetching timesheets:', error);
         }
@@ -62,7 +63,8 @@ const LeadPage = () => {
             (!date || t.date === date) &&
             (!id || t.emp_id === id)
         );
-        setFilteredTimesheets(filtered);
+        const sortedFiltered = filtered.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        setFilteredTimesheets(sortedFiltered);
     };
 
     const handleShowAll = () => {
@@ -96,13 +98,13 @@ const LeadPage = () => {
                             <th>Employee Name</th>
                             <th>Date</th>
                             <th>Project Name</th>
+                            <th>Project Module</th>
                             <th>Start Time</th>
                             <th>End Time</th>
                             <th>Total Hours</th>
                             <th>Timestamp</th> {/* New column for timestamp */}
                             <th>Comments</th>
                             <th>Lead Approval</th>
-                            
                         </tr>
                     </thead>
                     <tbody>
@@ -112,6 +114,7 @@ const LeadPage = () => {
                                 <td>{timesheet.emp_name || 'N/A'}</td>
                                 <td>{timesheet.date}</td>
                                 <td>{timesheet.project_name}</td>
+                                <td>{timesheet.project_module}</td>
                                 <td>{timesheet.start_time}</td>
                                 <td>{timesheet.end_time}</td>
                                 <td>{timesheet.total_hours}</td>
@@ -127,7 +130,6 @@ const LeadPage = () => {
                                         timesheet.lead_approval
                                     )}
                                 </td>
-                            
                             </tr>
                         ))}
                     </tbody>

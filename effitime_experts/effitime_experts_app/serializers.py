@@ -16,7 +16,7 @@ class TimesheetSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Timesheet
-        fields = ['id', 'emp', 'emp_id', 'emp_name', 'date', 'project_name', 'start_time', 'end_time', 'comments', 'total_hours', 'lead_approval', 'manager_approval', 'timestamp']
+        fields = ['id', 'emp', 'emp_id', 'emp_name', 'date', 'project_name','project_module', 'start_time', 'end_time', 'comments', 'total_hours', 'lead_approval', 'manager_approval', 'timestamp']
 
 
 class ProjectSerializer(serializers.ModelSerializer):
@@ -25,5 +25,5 @@ class ProjectSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Project
-        fields = ['id', 'emp_id', 'emp_name', 'project_name', 'project_module', 'status', 'timestamp']
+        fields = ['id', 'emp_id', 'emp_name', 'project_name',  'status', 'timestamp']
         read_only_fields = ['id', 'timestamp']

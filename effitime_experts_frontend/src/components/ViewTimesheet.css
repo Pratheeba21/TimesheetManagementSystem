@@ -11,6 +11,10 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     margin-left: 250px; /* Adjust this value according to the sidebar width */
 }
+h3{
+    color: #EEEEEE;
+}
+
 
 /* Heading */
 h2 {

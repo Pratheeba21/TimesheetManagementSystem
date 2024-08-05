@@ -6,9 +6,9 @@ import './UpdateTimesheet.css';
 function UpdateTimesheet() {
     document.title = 'Update Timesheet';
     const [timesheets, setTimesheets] = useState([]);
-    const [projects, setProjects] = useState([]);
     const [date, setDate] = useState('');
     const [projectName, setProjectName] = useState('');
+    const [projectModule, setProjectModule] = useState(''); // Added state for project module
     const [startTime, setStartTime] = useState('');
     const [endTime, setEndTime] = useState('');
     const [comments, setComments] = useState('');
@@ -56,7 +56,7 @@ function UpdateTimesheet() {
         }
 
         try {
-            await timesheetService.addTimesheet(empId, date, projectName, startTime, endTime, comments);
+            await timesheetService.addTimesheet(empId, date, projectName, projectModule, startTime, endTime, comments);
             loadTimesheets();
             setShowPopup(false);
         } catch (error) {
@@ -83,84 +83,16 @@ function UpdateTimesheet() {
         setCurrentYear(prevYear => currentMonth === 11 ? prevYear + 1 : prevYear);
     };
 
-    // const renderCalendar = () => {
-    //     const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-    //     const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-    //     const calendar = [];
-    //     let dayCount = 1;
-
-    //     for (let i = 0; i < 6; i++) {
-    //         const week = [];
-    //         for (let j = 0; j < 7; j++) {
-    //             if ((i === 0 && j < firstDay) || dayCount > daysInMonth) {
-    //                 week.push(<td key={`${i}-${j}`} className="calendar-cell empty"></td>);
-    //             } else {
-    //                 const dateString = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(dayCount).padStart(2, '0')}`;
-    //                 const dayTimesheets = timesheets.filter(t => t.date === dateString);
-    //                 const isFutureDate = new Date(dateString) >= new Date().setHours(0, 0, 0, 0);
-    //                 const isSunday = j === 0;
-
-    //                 week.push(
-    //                     <td
-    //                         key={`${i}-${j}`}
-    //                         className={`calendar-cell date-cell-container ${isFutureDate ? 'locked' : ''}`}
-    //                         onClick={() => {
-    //                             if (!isFutureDate && !isSunday) {
-    //                                 setDate(dateString);
-    //                                 setShowPopup(true);
-    //                             }
-    //                         }}
-    //                     >
-    //                         <div className="date-cell">
-    //                             <span className="date-number">{dayCount}</span>
-    //                             {isSunday ? (
-    //                                 <div className="week-off">
-    //                                     <span role="img" aria-label="smiley">😊</span> Week Off
-    //                                 </div>
-    //                             ) : (
-    //                                 <div className="timesheet-circles">
-    //                                     {dayTimesheets.map((timesheet, index) => (
-    //                                         <div
-    //                                             key={index}
-    //                                             className="total-hours-circle"
-    //                                             style={{ backgroundColor: getRandomColor() }}
-    //                                             onMouseEnter={() => setHoveredTimesheet(timesheet)}
-    //                                             onMouseLeave={() => setHoveredTimesheet(null)}
-    //                                         >
-    //                                             {Math.round(timesheet.total_hours)}
-    //                                         </div>
-    //                                     ))}
-    //                                 </div>
-    //                             )}
-    //                             {!isFutureDate && !isSunday && dayTimesheets.length === 0 && (
-    //                                 <button
-    //                                     className="plus-button"
-    //                                     onClick={(e) => {
-    //                                         e.stopPropagation();
-    //                                         setDate(dateString);
-    //                                         setShowPopup(true);
-    //                                     }}
-    //                                 >
-    //                                     +
-    //                                 </button>
-    //                             )}
-    //                         </div>
-    //                     </td>
-    //                 );
-    //                 dayCount++;
-    //             }
-    //         }
-    //         calendar.push(<tr key={i}>{week}</tr>);
-    //     }
-
-    //     return calendar;
-    // };
     const renderCalendar = () => {
         const firstDay = new Date(currentYear, currentMonth, 1).getDay();
         const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
         const calendar = [];
         let dayCount = 1;
-    
+
+        const today = new Date();
+        const past7Days = new Date(today);
+        past7Days.setDate(today.getDate() - 7);
+
         for (let i = 0; i < 6; i++) {
             const week = [];
             for (let j = 0; j < 7; j++) {
@@ -169,23 +101,25 @@ function UpdateTimesheet() {
                 } else {
                     const dateString = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(dayCount).padStart(2, '0')}`;
                     const dayTimesheets = timesheets.filter(t => t.date === dateString);
-                    const isFutureDate = new Date(dateString) >= new Date().setHours(0, 0, 0, 0);
+                    const dateObj = new Date(dateString);
+                    const isPast7Days = dateObj >= past7Days && dateObj < today; // Exclude today
+                    const isFutureDate = dateObj >= today; // Include today as future date
                     const isSunday = j === 0;
-                    const isToday = new Date().toISOString().split('T')[0] === dateString;
-    
+                    const isToday = today.toISOString().split('T')[0] === dateString;
+
                     let additionalClass = '';
                     if (isToday) {
                         additionalClass = 'today';
                     } else if (isFutureDate && !isSunday) {
                         additionalClass = 'upcoming';
                     }
-    
+
                     week.push(
                         <td
                             key={`${i}-${j}`}
-                            className={`calendar-cell date-cell-container ${isFutureDate ? 'locked' : ''} ${additionalClass}`}
+                            className={`calendar-cell date-cell-container ${(!isPast7Days || isFutureDate) ? 'locked' : ''} ${additionalClass}`}
                             onClick={() => {
-                                if (!isFutureDate && !isSunday) {
+                                if (isPast7Days && !isToday && !isSunday) {
                                     setDate(dateString);
                                     setShowPopup(true);
                                 }
@@ -212,7 +146,7 @@ function UpdateTimesheet() {
                                         ))}
                                     </div>
                                 )}
-                                {!isFutureDate && !isSunday && dayTimesheets.length === 0 && (
+                                {isPast7Days && !isToday && !isSunday && dayTimesheets.length === 0 && (
                                     <button
                                         className="plus-button"
                                         onClick={(e) => {
@@ -232,10 +166,10 @@ function UpdateTimesheet() {
             }
             calendar.push(<tr key={i}>{week}</tr>);
         }
-    
+
         return calendar;
     };
-    
+
     return (
         <div className="update-timesheet">
             <div className="header">
@@ -300,6 +234,24 @@ function UpdateTimesheet() {
                                     required
                                 />
                             </label>
+                            {/* <label>
+                                Project Name:
+                                <input
+                                    type="text"
+                                    value={projectName}
+                                    onChange={(e) => setProjectName(e.target.value)}
+                                    required
+                                />
+                            </label> */}
+                            <label>
+                                Project Module:
+                                <input
+                                    type="text"
+                                    value={projectModule}
+                                    onChange={(e) => setProjectModule(e.target.value)}
+                                    required
+                                />
+                            </label>
                             <label>
                                 Start Time:
                                 <input
@@ -323,23 +275,29 @@ function UpdateTimesheet() {
                                 <textarea
                                     value={comments}
                                     onChange={(e) => setComments(e.target.value)}
-                                />
+                                    required
+                                ></textarea>
                             </label>
                             <button type="submit">Add Entry</button>
-                            <button type="button" onClick={() => setShowPopup(false)}>Cancel</button>
+                            <button type="button" onClick={() => setShowPopup(false)}>
+                                Cancel
+                            </button>
                         </form>
                     </div>
                 </div>
             )}
             {hoveredTimesheet && (
                 <div className="hover-popup">
-                    <h3>Timesheet Details</h3>
-                    <p>Date: {hoveredTimesheet.date}</p>
-                    <p>Project: {hoveredTimesheet.project_name}</p>
-                    <p>Start Time: {hoveredTimesheet.start_time}</p>
-                    <p>End Time: {hoveredTimesheet.end_time}</p>
-                    <p>Comments: {hoveredTimesheet.comments}</p>
-                    <p>Total Hours: {hoveredTimesheet.total_hours}</p>
+                    <div>
+                        <h3>Timesheet Details</h3>
+                        <p><strong>Date:</strong> {hoveredTimesheet.date}</p>
+                        <p><strong>Project Name:</strong> {hoveredTimesheet.project_name}</p>
+                        <p><strong>Project Module:</strong> {hoveredTimesheet.project_module}</p>
+                        <p><strong>Start Time:</strong> {hoveredTimesheet.start_time}</p>
+                        <p><strong>End Time:</strong> {hoveredTimesheet.end_time}</p>
+                        <p><strong>Total Hours:</strong> {hoveredTimesheet.total_hours}</p>
+                        <p><strong>Comments:</strong> {hoveredTimesheet.comments}</p>
+                    </div>
                 </div>
             )}
         </div>
