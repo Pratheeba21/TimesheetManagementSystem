@@ -23,6 +23,30 @@ class RegisterView(APIView):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+# class RegisterView1(APIView):
+#     def post(self, request):
+#         data = request.data
+        
+#         if not isinstance(data, list):
+#             return Response({"error": "Data must be a list of employee records"}, status=status.HTTP_400_BAD_REQUEST)
+        
+#         responses = []
+#         for record in data:
+#             if record.get('password') != record.get('confirm_password'):
+#                 responses.append({"error": "Passwords do not match for employee with emp_id: " + record.get('emp_id')})
+#                 continue
+
+#             record['password'] = make_password(record['password'])
+#             serializer = EmployeeSerializer(data=record)
+
+#             if serializer.is_valid():
+#                 serializer.save()
+#                 responses.append({"emp_id": record.get('emp_id'), "status": "Registered"})
+#             else:
+#                 responses.append({"emp_id": record.get('emp_id'), "errors": serializer.errors})
+
+#         return Response(responses, status=status.HTTP_200_OK)
+
 
 class LoginView(APIView):
     def post(self, request):
