@@ -4,7 +4,7 @@ import timesheetService from '../services/timesheetService';
 import './UpdateTimesheet.css';
 
 function UpdateTimesheet() {
-    document.title = 'Update Timesheet';
+    document.title = 'Update Timesheet | Employee';
     const [timesheets, setTimesheets] = useState([]);
     const [date, setDate] = useState('');
     const [projectName, setProjectName] = useState('');

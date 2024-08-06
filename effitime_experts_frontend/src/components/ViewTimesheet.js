@@ -4,7 +4,7 @@ import './ViewTimesheet.css';
 import { useAuth } from '../context/AuthContext';
 
 function ViewTimesheet() {
-    document.title = 'View Timesheet';
+    document.title = 'View Timesheet | Employee';
     const [timesheets, setTimesheets] = useState([]);
     const [filteredTimesheets, setFilteredTimesheets] = useState([]);
     const [selectedDate, setSelectedDate] = useState(null);
