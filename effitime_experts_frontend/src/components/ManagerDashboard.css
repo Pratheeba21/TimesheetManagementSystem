@@ -1,0 +1,12 @@
+/* ManagerDashboard.css */
+.manager-dashboard {
+  display: flex;
+  margin-left: 200px;
+  background-color: #021526;
+}
+
+.manager-content {
+  flex: 1;
+  padding: 20px;
+  background-color: #021526;
+}

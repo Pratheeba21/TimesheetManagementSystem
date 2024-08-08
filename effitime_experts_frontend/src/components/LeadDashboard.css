@@ -1,0 +1,11 @@
+.lead-dashboard {
+  display: flex;
+  margin-left: 200px; 
+  background-color: #021526;/* Add a left margin to account for the sidebar width */
+}
+
+.lead-content {
+  background-color: #021526;
+  flex: 1;
+  padding: 20px;
+}
