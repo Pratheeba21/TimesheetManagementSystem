@@ -9,10 +9,12 @@
   color: #EEEEEE; /* Light text color */
   display: flex;
   flex-direction: column;
-  padding-top: 60px; /* Space for the fixed navbar */
+  padding-top: 40px; /* Space for the fixed navbar */
   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
 }
-
+h3{
+  color: white;
+}
 .sidebar ul {
   list-style: none;
   padding: 0;

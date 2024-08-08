@@ -4,7 +4,7 @@ import './ManagerPage.css'; // Ensure correct path for styling
 import { FaSignOutAlt } from 'react-icons/fa'; // Import the logout icon
 
 const ManagerPage = () => {
-    document.title = 'Manager Page';
+    document.title="ViewTimesheet|Manager";
     const [timesheets, setTimesheets] = useState([]);
     const [filteredTimesheets, setFilteredTimesheets] = useState([]);
     const [selectedDate, setSelectedDate] = useState(null);
@@ -17,9 +17,9 @@ const ManagerPage = () => {
     const fetchTimesheets = async () => {
         try {
             const response = await axios.get('http://localhost:8000/api/manager-timesheets/');
-            const sortedData = response.data.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-            setTimesheets(sortedData);
-            setFilteredTimesheets(sortedData);
+            const sortedTimesheets = response.data.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            setTimesheets(sortedTimesheets);
+            setFilteredTimesheets(sortedTimesheets);
         } catch (error) {
             console.error('Error fetching timesheets:', error);
         }
@@ -64,8 +64,7 @@ const ManagerPage = () => {
         if (empId) {
             filtered = filtered.filter(t => t.emp_id === empId);
         }
-        const sortedFiltered = filtered.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-        setFilteredTimesheets(sortedFiltered);
+        setFilteredTimesheets(filtered);
     };
 
     const handleShowAll = () => {
@@ -99,7 +98,6 @@ const ManagerPage = () => {
                             <th>Employee Name</th>
                             <th>Date</th>
                             <th>Project Name</th>
-                            <th>Project Module</th>
                             <th>Start Time</th>
                             <th>End Time</th>
                             <th>Total Hours</th>
@@ -116,7 +114,6 @@ const ManagerPage = () => {
                                 <td>{timesheet.emp_name || 'N/A'}</td>
                                 <td>{timesheet.date}</td>
                                 <td>{timesheet.project_name}</td>
-                                <td>{timesheet.project_module}</td>
                                 <td>{timesheet.start_time}</td>
                                 <td>{timesheet.end_time}</td>
                                 <td>{timesheet.total_hours}</td>

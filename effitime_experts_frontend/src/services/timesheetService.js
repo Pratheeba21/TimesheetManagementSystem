@@ -1,7 +1,5 @@
 import axios from 'axios';
-
 const API_URL = 'http://localhost:8000/api/timesheet/';
-
 // const timesheetService = {
 //     addTimesheet: (empId, date, projectName, startTime, endTime, comments) => {
 //         return axios.post(API_URL, {
@@ -68,6 +66,5 @@ const timesheetService = {
         });
     }
 };
-
 
 export default timesheetService;
