@@ -3,17 +3,24 @@ body {
     background-color: #081028; /* Dark background for the page */
 }
 
-.leadpage-container {
-    width: 90%; /* Increased width */
-    max-width: 1200px; /* Optional: set a maximum width */
+.lead-content {
+    width: 93%;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 15px; /* Reduced padding to decrease height */
-    background-color: #FFFFFF; /* Background color for the container */
+    padding: 20px; /* Adjust padding if needed */
+    background-color: #081028; /* Dark background for the container */
+    border-radius: 8px;
+    position: relative;
+    margin-top: -5px;
+}
+
+.lead-inner-content {
+    background-color: #FFFFFF; /* White background for the inner box */
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    position: relative; /* Required for absolute positioning of the logout button */
-    margin: 50px;
+    padding: 15px; /* Padding inside the white box */
 }
+
 
 /* Heading */
 h1 {
@@ -104,6 +111,9 @@ h3{
 .timesheet-details tr:nth-child(even) {
     background-color: #F9F9F9; /* Alternate row color */
 }
+.timesheet-details tr:nth-child(odd) {
+    background-color: #F9F9F9; /* Alternate row color */
+}
 
 .timesheet-details tr:hover {
     background-color: #E0E0E0; /* Hover color */
@@ -131,3 +141,4 @@ h3{
 .logoutbutton:hover {
     background-color: #ff0000; /* Slightly lighter black on hover */
 }
+

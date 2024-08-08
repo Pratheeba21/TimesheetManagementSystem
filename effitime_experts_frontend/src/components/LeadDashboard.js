@@ -5,6 +5,7 @@ import LeadPage from "./LeadPage";
 import "./LeadDashboard.css";
 
 const LeadDashboard = () => {
+  document.title="Dashboard|Lead";
   const [activeComponent, setActiveComponent] = useState("home");
 
   const renderContent = () => {

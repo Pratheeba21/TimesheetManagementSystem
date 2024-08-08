@@ -4,7 +4,7 @@ import './ViewTimesheet.css';
 import { useAuth } from '../context/AuthContext';
 
 function ViewTimesheet() {
-    document.title = 'View Timesheet | Employee';
+    document.title="ViewTimesheet|Employee";
     const [timesheets, setTimesheets] = useState([]);
     const [filteredTimesheets, setFilteredTimesheets] = useState([]);
     const [selectedDate, setSelectedDate] = useState(null);
@@ -21,9 +21,8 @@ function ViewTimesheet() {
             console.log('Timesheets fetched:', response.data);
             const employeeTimesheets = response.data.filter(t => t.emp_id === empId);
             console.log('Filtered timesheets:', employeeTimesheets);
-            const sortedTimesheets = employeeTimesheets.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-            setTimesheets(sortedTimesheets);
-            setFilteredTimesheets(sortedTimesheets);
+            setTimesheets(employeeTimesheets);
+            setFilteredTimesheets(employeeTimesheets);
         } catch (error) {
             console.error("Error loading timesheets:", error);
         }
@@ -38,8 +37,7 @@ function ViewTimesheet() {
                 setSelectedDate(formattedDate);
 
                 const filtered = timesheets.filter(t => t.date === formattedDate);
-                const sortedFiltered = filtered.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-                setFilteredTimesheets(sortedFiltered);
+                setFilteredTimesheets(filtered);
             } else {
                 console.error('Invalid date value');
                 setFilteredTimesheets([]);
@@ -73,7 +71,6 @@ function ViewTimesheet() {
                             {/* <th>Employee ID</th> */}
                             <th>Employee Name</th>
                             <th>Project Name</th>
-                            <th>Project Module</th>
                             <th>Start Time</th>
                             <th>End Time</th>
                             <th>Total Hours</th>
@@ -81,6 +78,7 @@ function ViewTimesheet() {
                             <th>Comments</th>
                             <th>Lead Approval</th>
                             <th>Manager Approval</th>
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -90,7 +88,6 @@ function ViewTimesheet() {
                                 {/* <td>{entry.emp_id}</td> */}
                                 <td>{entry.emp_name}</td>
                                 <td>{entry.project_name}</td>
-                                <td>{entry.project_module}</td>
                                 <td>{entry.start_time}</td>
                                 <td>{entry.end_time}</td>
                                 <td>{entry.total_hours}</td>
@@ -98,6 +95,7 @@ function ViewTimesheet() {
                                 <td>{entry.comments}</td>
                                 <td>{entry.lead_approval}</td>
                                 <td>{entry.manager_approval}</td>
+                                
                             </tr>
                         ))}
                     </tbody>

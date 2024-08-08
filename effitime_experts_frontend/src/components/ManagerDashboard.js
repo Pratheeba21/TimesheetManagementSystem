@@ -6,6 +6,7 @@ import ManagerPage from "./ManagerPage";
 import "./ManagerDashboard.css";
 
 const ManagerDashboard = () => {
+  document.title="Dashboard|Manager";
   const [activeComponent, setActiveComponent] = useState("home");
 
   const renderContent = () => {
