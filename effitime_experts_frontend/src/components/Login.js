@@ -25,6 +25,8 @@ const Login = () => {
         navigate("/lead", { state: { empId } });
       } else if (response.person_status === "Manager") {
         navigate("/manager", { state: { empId } });
+      } else if (response.person_status === "HR") {
+        navigate("/hr", { state: { empId } }); // Add navigation for HR
       }
     } catch (error) {
       setError("Invalid Employee ID or Password");

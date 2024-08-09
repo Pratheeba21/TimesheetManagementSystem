@@ -1,6 +1,11 @@
 // ManagerSidebar.js
 import React from "react";
-import { FaHome, FaListAlt, FaSignOutAlt } from "react-icons/fa";
+import {
+  FaHome,
+  FaListAlt,
+  FaSignOutAlt,
+  FaProjectDiagram,
+} from "react-icons/fa"; // Import FaProjectDiagram for the Add Project icon
 import "./ManagerSidebar.css";
 
 const ManagerSidebar = ({ setActiveComponent }) => {
@@ -14,6 +19,10 @@ const ManagerSidebar = ({ setActiveComponent }) => {
         <li onClick={() => setActiveComponent("view-timesheet")}>
           <FaListAlt className="icon" /> View Timesheet
         </li>
+        <li onClick={() => setActiveComponent("add-project")}>
+          <FaProjectDiagram className="icon" /> Add Project{" "}
+          {/* Add Project option */}
+        </li>
         <li
           onClick={() => {
             localStorage.removeItem("token");
@@ -21,7 +30,7 @@ const ManagerSidebar = ({ setActiveComponent }) => {
             window.location.href = "/login";
           }}
         >
-          <FaSignOutAlt /> Logout
+          <FaSignOutAlt className="icon" /> Logout
         </li>
       </ul>
     </div>

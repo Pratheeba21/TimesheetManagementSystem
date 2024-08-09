@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import RegisterView, LoginView, TimesheetView, LeadTimesheetView,ManagerTimesheetView,EmployeeDetailView,ProjectListView
+from .views import RegisterView, LoginView, TimesheetView, LeadTimesheetView,ManagerTimesheetView,EmployeeDetailView,ProjectListView, EmployeeListView, HRTimeSheetView
 
 urlpatterns = [
     path('register/', RegisterView.as_view(), name='register'),
@@ -11,6 +11,7 @@ urlpatterns = [
     path('manager-timesheets/<int:timesheet_id>/', ManagerTimesheetView.as_view(), name='manager-timesheet-detail'),
     path('employee/<int:emp_id>/', EmployeeDetailView.as_view(), name='employee-detail'),
     path('projects/', ProjectListView.as_view(), name='projects-list'),
-
+    path('employees/', EmployeeListView.as_view(), name='employee-list'),
+    path('hr-timesheets/<str:emp_id>/', HRTimeSheetView.as_view(), name='hr-timesheets'),
 ]
 

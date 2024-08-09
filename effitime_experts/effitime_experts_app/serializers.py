@@ -7,6 +7,11 @@ class EmployeeSerializer(serializers.ModelSerializer):
         model = Employee
         fields = '__all__'
 
+class EmployeeListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Employee
+        fields = ['emp_id']
+
 
 class TimesheetSerializer(serializers.ModelSerializer):
     emp_id = serializers.CharField(source='emp.emp_id', read_only=True)
@@ -20,10 +25,19 @@ class TimesheetSerializer(serializers.ModelSerializer):
 
 
 class ProjectSerializer(serializers.ModelSerializer):
-    emp_id = serializers.CharField(source='emp.emp_id', read_only=True)
-    emp_name = serializers.CharField(source='emp.emp_name', read_only=True)
+    emp_id = serializers.CharField(write_only=True)
+    employee_id = serializers.CharField(source='emp.emp_id', read_only=True)  # Add this line
 
     class Meta:
         model = Project
-        fields = ['id', 'emp_id', 'emp_name', 'project_name',  'status', 'timestamp']
-        read_only_fields = ['id', 'timestamp']
+        fields = ['emp_id', 'employee_id', 'project_name']  # Include both emp_id (write) and employee_id (read)
+
+    def create(self, validated_data):
+        emp_id = validated_data.pop('emp_id')
+        try:
+            employee = Employee.objects.get(emp_id=emp_id)
+        except Employee.DoesNotExist:
+            raise serializers.ValidationError({"emp_id": "Employee with this ID does not exist."})
+        
+        project = Project.objects.create(emp=employee, **validated_data)
+        return project

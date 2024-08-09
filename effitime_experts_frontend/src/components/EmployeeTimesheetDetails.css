@@ -1,0 +1,44 @@
+/* EmployeeTimesheetDetails.css */
+
+.timesheet-details-container {
+    padding: 20px;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .timesheet-details-container h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #201e43; /* Match the primary color */
+  }
+  
+  .timesheet-details-container table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .timesheet-details-container table th,
+  .timesheet-details-container table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+  }
+  
+  .timesheet-details-container table th {
+    background-color: #201e43; /* Match the primary color */
+    color: #ffffff;
+  }
+  
+  .timesheet-details-container table tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+  
+  .timesheet-details-container table tr:hover {
+    background-color: #e0e0e0;
+  }
+  
+  .timesheet-details-container table td {
+    font-size: 16px;
+  }
+  

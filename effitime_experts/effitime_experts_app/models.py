@@ -6,6 +6,7 @@ class Employee(models.Model):
         ('Employee', 'Employee'),
         ('Manager', 'Manager'),
         ('Lead', 'Lead'),
+        ('HR','HR'),
     ]
 
     emp_id = models.CharField(max_length=10, primary_key=True)
@@ -28,12 +29,12 @@ class Project(models.Model):
 
     emp = models.ForeignKey(Employee, on_delete=models.CASCADE)
     project_name = models.CharField(max_length=100)
-    
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
     timestamp = models.DateTimeField(default=timezone.now)
 
     def __str__(self):
         return f"{self.project_name} - {self.emp.emp_name}"
+
 
 
 class Timesheet(models.Model):

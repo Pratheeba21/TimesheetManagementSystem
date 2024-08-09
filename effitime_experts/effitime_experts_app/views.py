@@ -3,10 +3,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from django.views import View
 from django.http import JsonResponse
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404 ,render
 from django.contrib.auth.hashers import make_password, check_password
 from .models import Employee, Timesheet, Project
-from .serializers import EmployeeSerializer, TimesheetSerializer, ProjectSerializer
+from .serializers import EmployeeSerializer, TimesheetSerializer, ProjectSerializer, EmployeeListSerializer
 
 class RegisterView(APIView):
     def post(self, request):
@@ -165,5 +165,22 @@ class ProjectListView(APIView):
         serializer = ProjectSerializer(data=data)
         if serializer.is_valid():
             serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
+            # Return only emp_id and project_name in the response
+            return Response({
+                'emp_id': serializer.data['emp_id'],
+                'project_name': serializer.data['project_name']
+            }, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+class EmployeeListView(APIView):
+    def get(self, request, *args, **kwargs):
+        employees = Employee.objects.all()
+        serializer = EmployeeListSerializer(employees, many=True)
+        return Response(serializer.data)
+
+
+class HRTimeSheetView(APIView):
+    def get(self, request, emp_id):
+        timesheets = Timesheet.objects.filter(emp_id=emp_id)
+        serializer = TimesheetSerializer(timesheets, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)

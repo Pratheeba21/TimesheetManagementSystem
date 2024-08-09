@@ -11,8 +11,12 @@ import UpdateTimesheet from "./components/UpdateTimesheet";
 import ViewTimesheet from "./components/ViewTimesheet";
 import Login from "./components/Login";
 import LeadDashboard from "./components/LeadDashboard";
+import EmployeeDetail from "./components/EmployeeDetails";
 import ManagerDashboard from "./components/ManagerDashboard";
+import ManagerAddProject from "./components/ManagerAddProject"; // Import ManagerAddProject
 import Sidebar from "./components/Sidebar"; // Import Sidebar
+import HRDashboard from "./components/HRDashboard";
+import EmployeeTimesheetDetails from "./components/EmployeeTimesheetDetails";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import "./App.css";
 
@@ -35,7 +39,7 @@ const Content = () => {
   // Only show the sidebar for employee-specific routes
   const showSidebar =
     empId &&
-    ["/dashboard", "/update-timesheet", "/view-timesheet"].includes(
+    ["/dashboard", "/update-timesheet", "/view-timesheet","/employee-details"].includes(
       location.pathname
     );
 
@@ -56,6 +60,15 @@ const Content = () => {
               <Route path="/view-timesheet" element={<ViewTimesheet />} />
               <Route path="/lead/*" element={<LeadDashboard />} />
               <Route path="/manager/*" element={<ManagerDashboard />} />
+              <Route
+                path="/manager-add-project"
+                element={<ManagerAddProject />}
+              />{" "}
+              <Route path="/hr/*" element={<HRDashboard />} /> {/* Add HR route */}
+              <Route path="/employee-detail" element={<EmployeeDetail />} />
+              <Route path="/employee-details/:empId" element={<EmployeeTimesheetDetails />} />
+              {/* Add ManagerAddProject route */}
+              
             </>
           )}
           <Route

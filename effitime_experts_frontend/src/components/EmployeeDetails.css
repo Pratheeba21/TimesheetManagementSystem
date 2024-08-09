@@ -1,0 +1,53 @@
+/* Ensure the main container takes full width and height */
+.employee-details-container {
+  padding: 20px;
+  margin-left: 250px; /* Adjust if your sidebar width is different */
+  color: #333; /* Dark text color for contrast */
+  background-color: #f9f9f9; /* Light background for content area */
+}
+
+/* Adjust the search bar style */
+.search-bar {
+  margin-bottom: 20px;
+  padding: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #ccc; /* Border for input field */
+}
+
+/* Style the table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Style table headers */
+th {
+  background-color: #201E43;
+  color: #fff;
+  padding: 10px;
+}
+
+/* Style table rows and cells */
+td, th {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Style clickable employee IDs */
+.clickable-emp-id {
+  color: #201E43;
+  cursor: pointer;
+}
+
+.clickable-emp-id:hover {
+  color: #134B70;
+  text-decoration: underline;
+}
+
+/* Example responsive sidebar adjustment */
+@media (max-width: 768px) {
+  .employee-details-container {
+    margin-left: 0; /* Remove margin on small screens */
+  }
+}

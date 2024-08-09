@@ -200,6 +200,7 @@ body {
 
 .popup.show {
     display: block;
+    padding-left: 550px;
 }
 .date-cell.locked {
     background-color: #ccc;

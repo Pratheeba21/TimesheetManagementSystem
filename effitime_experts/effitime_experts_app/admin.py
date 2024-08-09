@@ -17,8 +17,8 @@ class TimesheetAdmin(admin.ModelAdmin):
     search_fields = ('project_name', 'emp__emp_name', 'emp__emp_id')
 
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ('emp', 'project_name', 'status', 'timestamp')
-    list_filter = ('status', 'emp')
+    list_display = ('emp', 'project_name')  # Remove 'status' and 'timestamp'
+    list_filter = ('emp',)  # Only filter by employee
     search_fields = ('project_name', 'emp__emp_name', 'emp__emp_id')
 
 admin.site.register(Employee, EmployeeAdmin)
