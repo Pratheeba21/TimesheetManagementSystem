@@ -5,6 +5,7 @@ import authService from "../services/authService";
 import "./Login.css";
 
 const Login = () => {
+  document.title = "Login";
   const [empId, setEmpId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");

@@ -9,7 +9,7 @@
     position: fixed;
     top: 0;
     left: 0;
-    background: linear-gradient(180deg, #201E43, #134B70); /* Gradient color */
+    background: linear-gradient(180deg, #201E43, #134B70);
     color: #EEEEEE; /* Light text color */
     display: flex;
     flex-direction: column;

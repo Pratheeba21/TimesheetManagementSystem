@@ -20,6 +20,8 @@ body {
     background-color: #134B70; /* Header background color */
     color: #FFFFFF;
     padding: 10px 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
     border-radius: 8px;
 }
 
@@ -82,6 +84,10 @@ body {
     width: 130px; /* Reduce width for "Sun" column */
 }
 
+.calendar-table td:nth-child(1){
+    background-color: #ffffff;
+}
+
 /* Equal width for all columns except "Sun" */
 .calendar-table th:not(:first-child),
 .calendar-table td:not(:first-child) {
@@ -98,7 +104,7 @@ body {
 .date-cell {
     position: relative;
     padding: 4px; /* Padding inside the cell */
-    background-color: #F9F9F9; /* Light gray background for cells */
+    background-color: #ffffff; /* Light gray background for cells */
     border-radius: 4px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     height: 100%;

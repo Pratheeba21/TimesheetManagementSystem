@@ -1,43 +1,47 @@
 .manager-add-project {
-    padding: 20px;
-    background-color: #f8f9fa;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  width: 70%;
+  margin-left: 120px;
 }
 
 .manager-add-project h2 {
-    color: #333;
-    margin-bottom: 20px;
+  color: #333;
+  margin-bottom: 20px;
 }
 
 table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 20px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
 }
 
 table, th, td {
-    border: 1px solid #ddd;
+  border: 1px solid #ddd;
 }
 
 th, td {
-    padding: 12px;
-    text-align: left;
+  padding: 12px;
+  text-align: center;
 }
 
 th {
-    background-color: #081028;
-    color: white;
+  background-color: #081028;
+  color: white;
 }
 
 button {
-    background-color: #081028;
-    color: white;
-    padding: 5px 10px;
-    border: none;
-    cursor: pointer;
+  background-color: #508C9B;
+  color: white;
+  padding: 5px 10px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
 }
 
 button:hover {
-    background-color: #33415c;
+  background-color: #33415c;
 }
 
 .popup {
@@ -56,6 +60,7 @@ button:hover {
 .popup-content {
   background: white;
   padding: 20px;
+  padding-right: 40px;
   border-radius: 5px;
   width: 300px;
   max-width: 90%;
@@ -79,3 +84,44 @@ button:hover {
 .popup-content form button {
   margin-right: 10px;
 }
+
+.pagination-buttons {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pagination-buttons button {
+  background-color: #508C9B;
+  color: white;
+  padding: 5px 10px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.pagination-buttons button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+
+.popup-content form .submit-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #508C9B; /* Approve button background color */
+    color: #FFFFFF;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    width: 100px;
+}
+
+.popup-content form .submit-button:hover {
+    background-color: #1F8A8A; /* Darker shade on hover */
+}
+
+

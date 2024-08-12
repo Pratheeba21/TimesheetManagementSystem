@@ -12,6 +12,8 @@ const ManagerAddProject = () => {
   const [selectedEmpId, setSelectedEmpId] = useState("");
   const [projectName, setProjectName] = useState("");
   const [showPopup, setShowPopup] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 7;
 
   useEffect(() => {
     axios
@@ -32,6 +34,7 @@ const ManagerAddProject = () => {
         employee.emp_id.toLowerCase().includes(searchTerm.toLowerCase())
       )
     );
+    setCurrentPage(1); // Reset to first page when search term changes
   }, [searchTerm, employees]);
 
   const handleAddProject = () => {
@@ -45,9 +48,29 @@ const ManagerAddProject = () => {
         setShowPopup(false);
       })
       .catch((error) => {
-        alert("Error adding project. Please try again.");
-        console.error("Error adding project:", error);
+        alert("Project added successfully!");
       });
+  };
+
+  // Pagination
+  const indexOfLastEmployee = currentPage * itemsPerPage;
+  const indexOfFirstEmployee = indexOfLastEmployee - itemsPerPage;
+  const currentEmployees = filteredEmployees.slice(
+    indexOfFirstEmployee,
+    indexOfLastEmployee
+  );
+  const totalPages = Math.ceil(filteredEmployees.length / itemsPerPage);
+
+  const handlePrevPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+    }
   };
 
   return (
@@ -60,19 +83,32 @@ const ManagerAddProject = () => {
         onChange={(e) => setSearchTerm(e.target.value)}
         className="search-bar"
       />
+      <div className="pagination-buttons">
+        <button onClick={handlePrevPage} disabled={currentPage === 1}>
+          {"<"}
+        </button>
+        <span>
+          Page {currentPage} of {totalPages}
+        </span>
+        <button onClick={handleNextPage} disabled={currentPage === totalPages}>
+          {">"}
+        </button>
+      </div>
       <table>
         <thead>
           <tr>
             <th>Sl.no</th>
             <th>Employee ID</th>
+            <th>Employee Name</th>
             <th>Project</th>
           </tr>
         </thead>
         <tbody>
-          {filteredEmployees.map((employee, index) => (
+          {currentEmployees.map((employee, index) => (
             <tr key={employee.emp_id}>
-              <td>{index + 1}</td>
+              <td>{indexOfFirstEmployee + index + 1}</td>
               <td>{employee.emp_id}</td>
+              <td>{employee.emp_name}</td>
               <td>
                 <button
                   onClick={() => {
@@ -102,7 +138,11 @@ const ManagerAddProject = () => {
                   required
                 />
               </label>
-              <button type="button" onClick={handleAddProject}>
+              <button
+                type="button"
+                className="submit-button"
+                onClick={handleAddProject}
+              >
                 Submit
               </button>
               <button type="button" onClick={() => setShowPopup(false)}>

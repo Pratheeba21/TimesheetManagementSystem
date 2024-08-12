@@ -174,9 +174,11 @@ class ProjectListView(APIView):
 
 class EmployeeListView(APIView):
     def get(self, request, *args, **kwargs):
-        employees = Employee.objects.all()
+        # Filter employees by person_status (only those with the status "employee")
+        employees = Employee.objects.filter(person_status='Employee')
         serializer = EmployeeListSerializer(employees, many=True)
         return Response(serializer.data)
+
 
 
 class HRTimeSheetView(APIView):

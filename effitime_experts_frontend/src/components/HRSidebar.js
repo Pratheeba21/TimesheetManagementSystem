@@ -3,6 +3,14 @@ import { FaHome, FaUsers, FaSignOutAlt } from "react-icons/fa";
 import "./HRSidebar.css"; // Use the HRSidebar.css for styling
 
 const HRSidebar = ({ setActiveComponent }) => {
+  const handleLogout = () => {
+    // Clear the stored active component when logging out
+    localStorage.removeItem("hrActiveComponent");
+    localStorage.removeItem("token");
+    localStorage.removeItem("empId");
+    window.location.href = "/login";
+  };
+
   return (
     <div className="hr-sidebar">
       <h2>HR Dashboard</h2>
@@ -13,14 +21,8 @@ const HRSidebar = ({ setActiveComponent }) => {
         <li onClick={() => setActiveComponent("employee-details")}>
           <FaUsers className="icon" /> Employee Details
         </li>
-        <li
-          onClick={() => {
-            localStorage.removeItem("token");
-            localStorage.removeItem("empId");
-            window.location.href = "/login";
-          }}
-        >
-          <FaSignOutAlt /> Logout
+        <li onClick={handleLogout}>
+          <FaSignOutAlt className="icon" /> Logout
         </li>
       </ul>
     </div>

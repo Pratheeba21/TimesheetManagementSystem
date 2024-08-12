@@ -10,7 +10,7 @@ class EmployeeSerializer(serializers.ModelSerializer):
 class EmployeeListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Employee
-        fields = ['emp_id']
+        fields = ['emp_id','emp_name']
 
 
 class TimesheetSerializer(serializers.ModelSerializer):

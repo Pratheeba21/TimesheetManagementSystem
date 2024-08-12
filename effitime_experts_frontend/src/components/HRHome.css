@@ -14,9 +14,9 @@
 } */
 
 .home-container {
-    margin-left: 250px; /* Adjust this value to match the width of your sidebar */
+    margin-left: 500px; /* Adjust this value to match the width of your sidebar */
     padding: 20px;
-    background-color: #021526; /* Background color for the content area */
+    /* background-color: #021526; */
     min-height: 100vh; /* Ensure full height to cover viewport */
     display: flex;
     justify-content: center; /* Center horizontally */
@@ -26,7 +26,7 @@
   
   .home-content {
     text-align: center; /* Center text within the content */
-    max-width: 800px; /* Limit the width of the content */
+    width: 350px; /* Limit the width of the content */
     background-color: #ffffff; /* White background for the content box */
     border-radius: 10px; /* Rounded corners */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */

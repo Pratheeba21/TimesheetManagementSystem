@@ -12,13 +12,13 @@ body {
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     position: relative; /* Required for absolute positioning of the logout button */
-    margin-top: 10px;
+    margin-top: -10px;
 }
 
 /* Heading */
 h1 {
     color: #201E43; /* Heading color */
-    margin-bottom: 15px; /* Reduced margin-bottom to decrease height */
+    margin-bottom: 2px; /* Reduced margin-bottom to decrease height */
 }
 
 /* Filter Container */
@@ -130,4 +130,73 @@ h3{
 
 .logoutbutton:hover {
     background-color: #ff0000; /* Slight background on hover */
+}
+
+
+/* Pagination Styles */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.pagination button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #508C9B; /* Button background color */
+    color: #FFFFFF;
+    font-size: 16px;
+    margin: 0 10px;
+    transition: background-color 0.3s;
+}
+
+.pagination button:disabled {
+    background-color: #CCCCCC; /* Disabled button color */
+    cursor: not-allowed;
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: #1F8A8A; /* Darker shade on hover */
+}
+
+.pagination span {
+    font-size: 16px;
+    margin: 0 10px;
+}
+
+
+/* Manager Approval Buttons */
+.approve-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #508C9B; /* Approve button background color */
+    color: #FFFFFF;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    width: 100px;
+}
+
+.approve-button:hover {
+    background-color: #1F8A8A; /* Darker shade on hover */
+}
+
+.reject-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: red; /* Reject button background color */
+    color: #FFFFFF;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    width: 100px;
+}
+
+.reject-button:hover {
+    background-color: darkred; /* Darker shade on hover */
 }

@@ -1,12 +1,14 @@
-/* Ensure the main container takes full width and height */
 .employee-details-container {
   padding: 20px;
-  margin-left: 250px; /* Adjust if your sidebar width is different */
+  margin-left: 465px; /* Adjust if your sidebar width is different */
+  margin-top: 30px;
   color: #333; /* Dark text color for contrast */
-  background-color: #f9f9f9; /* Light background for content area */
+  background-color: #ffffff; /* Light background for content area */
+  border-radius: 8px;
+  margin-bottom: 40px;
+  width: 500px;
 }
 
-/* Adjust the search bar style */
 .search-bar {
   margin-bottom: 20px;
   padding: 8px;
@@ -15,26 +17,22 @@
   border: 1px solid #ccc; /* Border for input field */
 }
 
-/* Style the table */
 table {
   width: 100%;
   border-collapse: collapse;
 }
 
-/* Style table headers */
 th {
   background-color: #201E43;
   color: #fff;
   padding: 10px;
 }
 
-/* Style table rows and cells */
 td, th {
   padding: 10px;
   border-bottom: 1px solid #ddd;
 }
 
-/* Style clickable employee IDs */
 .clickable-emp-id {
   color: #201E43;
   cursor: pointer;
@@ -45,7 +43,26 @@ td, th {
   text-decoration: underline;
 }
 
-/* Example responsive sidebar adjustment */
+.pagination-buttons {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pagination-buttons button {
+  background-color: #081028;
+  color: white;
+  padding: 5px 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.pagination-buttons button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
 @media (max-width: 768px) {
   .employee-details-container {
     margin-left: 0; /* Remove margin on small screens */

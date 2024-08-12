@@ -7,25 +7,25 @@ body {
     width: 93%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 20px; /* Adjust padding if needed */
+    padding: 15px; /* Adjust padding if needed */
     background-color: #081028; /* Dark background for the container */
     border-radius: 8px;
     position: relative;
-    margin-top: -5px;
+    margin-top: -15px;
 }
 
 .lead-inner-content {
     background-color: #FFFFFF; /* White background for the inner box */
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 15px; /* Padding inside the white box */
+    padding: 10px; /* Padding inside the white box */
 }
 
 
 /* Heading */
 h1 {
     color: #201E43; /* Heading color */
-    margin-bottom: 15px; /* Reduced margin-bottom to decrease height */
+    margin-bottom: 2px; /* Reduced margin-bottom to decrease height */
 }
 
 /* Filter Container */
@@ -86,8 +86,9 @@ h1 {
 .timesheet-details {
     margin-top: -15px; /* Reduced margin-top to decrease height */
 }
-h3{
-    color:black;
+
+h3 {
+    color: black;
 }
 
 .timesheet-details table {
@@ -111,6 +112,7 @@ h3{
 .timesheet-details tr:nth-child(even) {
     background-color: #F9F9F9; /* Alternate row color */
 }
+
 .timesheet-details tr:nth-child(odd) {
     background-color: #F9F9F9; /* Alternate row color */
 }
@@ -119,26 +121,69 @@ h3{
     background-color: #E0E0E0; /* Hover color */
 }
 
-/* Logout Button */
-.logoutbutton {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 40px; /* Size of the circle */
-    height: 40px; /* Size of the circle */
-    background-color: #000000; /* Default background color */
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
+/* Pagination Controls */
+.pagination-controls {
     display: flex;
-    align-items: center;
     justify-content: center;
-    color: #FFFFFF; /* Text color */
-    font-size: 20px; /* Font size for the icon */
+    align-items: center;
+    margin-top: 20px;
+}
+
+.pagination-controls button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #508C9B; /* Button background color */
+    color: #FFFFFF;
+    font-size: 16px;
+    margin: 0 10px;
     transition: background-color 0.3s;
 }
 
-.logoutbutton:hover {
-    background-color: #ff0000; /* Slightly lighter black on hover */
+.pagination-controls button:disabled {
+    background-color: #CCCCCC; /* Disabled button color */
+    cursor: not-allowed;
 }
 
+.pagination-controls button:hover:not(:disabled) {
+    background-color: #1F8A8A; /* Darker shade on hover */
+}
+
+.pagination-controls span {
+    font-size: 16px;
+}
+
+
+/* Manager Approval Buttons */
+.approve-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #508C9B; /* Approve button background color */
+    color: #FFFFFF;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    width: 100px;
+}
+
+.approve-button:hover {
+    background-color: #1F8A8A; /* Darker shade on hover */
+}
+
+.reject-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: red; /* Reject button background color */
+    color: #FFFFFF;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    width: 100px;
+}
+
+.reject-button:hover {
+    background-color: darkred; /* Darker shade on hover */
+}
