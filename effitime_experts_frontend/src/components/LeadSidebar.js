@@ -1,6 +1,7 @@
 import React from "react";
 import { FaHome, FaListAlt, FaSignOutAlt } from "react-icons/fa";
 import "./LeadSidebar.css";
+import companyLogo from "../assets/company-logo.png"; // Import the company logo image
 
 const LeadSidebar = ({ setActiveComponent }) => {
   const handleLogout = () => {
@@ -13,6 +14,7 @@ const LeadSidebar = ({ setActiveComponent }) => {
 
   return (
     <div className="lead-sidebar">
+      <img src={companyLogo} alt="Company Logo" className="company-logo" /> {/* Company logo */}
       <h2>Lead Dashboard</h2>
       <ul>
         <li onClick={() => setActiveComponent("home")}>

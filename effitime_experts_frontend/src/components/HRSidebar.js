@@ -1,6 +1,7 @@
 import React from "react";
 import { FaHome, FaUsers, FaSignOutAlt } from "react-icons/fa";
 import "./HRSidebar.css"; // Use the HRSidebar.css for styling
+import companyLogo from "../assets/company-logo.png"; // Import the company logo image
 
 const HRSidebar = ({ setActiveComponent }) => {
   const handleLogout = () => {
@@ -13,6 +14,7 @@ const HRSidebar = ({ setActiveComponent }) => {
 
   return (
     <div className="hr-sidebar">
+      <img src={companyLogo} alt="Company Logo" className="company-logo" /> {/* Company logo */}
       <h2>HR Dashboard</h2>
       <ul>
         <li onClick={() => setActiveComponent("home")}>

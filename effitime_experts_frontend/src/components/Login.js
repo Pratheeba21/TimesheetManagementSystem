@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import authService from "../services/authService";
 import "./Login.css";
+import companyLogo from "../assets/company-logo.png";
 
 const Login = () => {
   document.title = "Login";
@@ -40,7 +41,8 @@ const Login = () => {
     <div className="login-page">
       <div className="login-container">
         <div className="login-image"></div>
-        <div className="login-form"><br></br><br></br><br></br>
+        <div className="login-form">
+          <img src={companyLogo} alt="Company Logo" className="company-llogo" />
           <h2>Login</h2>
           <form onSubmit={handleLogin}>
             <label>
