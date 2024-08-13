@@ -79,8 +79,9 @@ h1 {
 .timesheet-details {
     margin-top: -15px; /* Reduced margin-top to decrease height */
 }
-h3{
+.timesheet-details h3{
     color: #000000;
+    text-align: center;
 }
 
 .timesheet-details table {

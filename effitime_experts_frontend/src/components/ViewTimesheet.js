@@ -80,11 +80,11 @@ function ViewTimesheet() {
 
     return (
       <div className="timesheet-detailss">
-        <h3>
+        <h2>
           {selectedDate
             ? `Timesheet Details for ${selectedDate}`
             : "All Timesheet Entries"}
-        </h3>
+        </h2>
         <table>
           <thead>
             <tr>
