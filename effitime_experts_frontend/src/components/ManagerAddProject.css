@@ -40,7 +40,7 @@ button {
   border-radius: 5px;
 }
 
-button:hover {
+.adding-pro:hover {
   background-color: #33415c;
 }
 

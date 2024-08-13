@@ -111,6 +111,7 @@ const ManagerAddProject = () => {
               <td>{employee.emp_name}</td>
               <td>
                 <button
+                className="adding-pro"
                   onClick={() => {
                     setSelectedEmpId(employee.emp_id);
                     setShowPopup(true);
