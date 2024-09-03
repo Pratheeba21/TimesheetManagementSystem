@@ -1,20 +1,40 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import "./ManagerPage.css"; // Ensure correct path for styling
-import { FaSignOutAlt } from "react-icons/fa"; // Import the logout icon
+import "./ManagerPage.css";
+import { FaSignOutAlt } from "react-icons/fa";
 
 const ManagerPage = () => {
   document.title = "View Timesheet | Manager";
   const [timesheets, setTimesheets] = useState([]);
-  const [filteredTimesheets, setFilteredTimesheets] = useState([]);
+  const [dates, setDates] = useState([]);
   const [selectedDate, setSelectedDate] = useState(null);
-  const [employeeIdFilter, setEmployeeIdFilter] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 5;
+  const [popupData, setPopupData] = useState([]);
+  const [showPopup, setShowPopup] = useState(false);
+  const [currentPopupPage, setCurrentPopupPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1); // For main page pagination
+  const itemsPerPage = 16; // Number of dates per page on the main page
+  const itemsPerPopupPage = 6;
 
   useEffect(() => {
     fetchTimesheets();
   }, []);
+
+  useEffect(() => {
+    if (searchQuery === "") {
+      setDates(Array.from(new Set(timesheets.map((t) => t.date))));
+    } else {
+      setDates(
+        Array.from(
+          new Set(
+            timesheets
+              .filter((t) => t.date.includes(searchQuery))
+              .map((t) => t.date)
+          )
+        )
+      );
+    }
+  }, [searchQuery, timesheets]);
 
   const fetchTimesheets = async () => {
     try {
@@ -25,68 +45,48 @@ const ManagerPage = () => {
         (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
       );
       setTimesheets(sortedTimesheets);
-      setFilteredTimesheets(sortedTimesheets);
+      setDates(Array.from(new Set(sortedTimesheets.map((t) => t.date))));
     } catch (error) {
       console.error("Error fetching timesheets:", error);
     }
+  };
+
+  const handleDateClick = (date) => {
+    setSelectedDate(date);
+    const dataForDate = timesheets.filter((t) => t.date === date);
+    setPopupData(dataForDate);
+    setShowPopup(true);
+    setCurrentPopupPage(1);
   };
 
   const handleApproval = async (timesheetId, approvalStatus) => {
     try {
       await axios.put(
         `http://localhost:8000/api/manager-timesheets/${timesheetId}/`,
-        {
-          manager_approval: approvalStatus,
-        }
+        { manager_approval: approvalStatus }
       );
-      fetchTimesheets(); // Refresh timesheets after approval/rejection
+      setPopupData((prevData) =>
+        prevData.map((item) =>
+          item.id === timesheetId
+            ? { ...item, manager_approval: approvalStatus }
+            : item
+        )
+      );
     } catch (error) {
       console.error("Error updating timesheet:", error);
     }
   };
 
-  const handleDateChange = (e) => {
-    const inputDate = e.target.value;
-    if (Date.parse(inputDate)) {
-      const date = new Date(inputDate);
-      const formattedDate = date.toISOString().split("T")[0];
-      setSelectedDate(formattedDate);
-      filterTimesheets(formattedDate, employeeIdFilter);
-    } else {
-      console.error("Invalid date value");
-    }
+  const handlePopupPageChange = (pageNumber) => {
+    setCurrentPopupPage(pageNumber);
   };
 
-  const handleEmployeeIdChange = (e) => {
-    const id = e.target.value;
-    setEmployeeIdFilter(id);
-    filterTimesheets(selectedDate, id);
+  const handleMainPageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
   };
 
-  const filterTimesheets = (date, empId) => {
-    let filtered = timesheets;
-    if (date) {
-      filtered = filtered.filter((t) => t.date === date);
-    }
-    if (empId) {
-      filtered = filtered.filter((t) => t.emp_id === empId);
-    }
-    setFilteredTimesheets(filtered);
-    setCurrentPage(1); // Reset to first page when filtering
-  };
-
-  const handleShowAll = () => {
-    setSelectedDate(null);
-    setEmployeeIdFilter("");
-    setFilteredTimesheets(timesheets);
-    setCurrentPage(1); // Reset to first page when showing all
-  };
-
-  const handleLogout = () => {
-    console.log("Logging out...");
-    localStorage.removeItem("token"); // Clear authentication token
-    localStorage.removeItem("empId");
-    window.location.href = "/login"; // Redirect to login page
+  const handleClosePopup = () => {
+    setShowPopup(false);
   };
 
   const formatTimestamp = (timestamp) => {
@@ -96,102 +96,83 @@ const ManagerPage = () => {
     }`;
   };
 
-  const renderTimesheetDetails = () => {
-    if (!filteredTimesheets.length) return <p>No entries available</p>;
+  const renderPopupCards = () => {
+    if (!popupData.length) return <p>No timesheet details available</p>;
 
-    const indexOfLast = currentPage * itemsPerPage;
-    const indexOfFirst = indexOfLast - itemsPerPage;
-    const currentTimesheets = filteredTimesheets.slice(
-      indexOfFirst,
-      indexOfLast
-    );
+    const indexOfLast = currentPopupPage * itemsPerPopupPage;
+    const indexOfFirst = indexOfLast - itemsPerPopupPage;
+    const currentPopupData = popupData.slice(indexOfFirst, indexOfLast);
 
     return (
-      <div className="timesheet-details">
-        <h3>
-          {selectedDate
-            ? `Timesheet Details for ${selectedDate}`
-            : "All Timesheet Entries"}
-        </h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Employee ID</th>
-              <th>Employee Name</th>
-              <th>Date</th>
-              <th>Project Name</th>
-              <th>Start Time</th>
-              <th>End Time</th>
-              <th>Total Hours</th>
-              <th>Timestamp</th> {/* New column for timestamp */}
-              <th>Comments</th>
-              <th>Lead Approval</th>
-              <th>Manager Approval</th>
-            </tr>
-          </thead>
-          <tbody>
-            {currentTimesheets.map((timesheet) => (
-              <tr key={timesheet.id}>
-                <td>{timesheet.emp_id || "N/A"}</td>
-                <td>{timesheet.emp_name || "N/A"}</td>
-                <td>{timesheet.date}</td>
-                <td>{timesheet.project_name}</td>
-                <td>{timesheet.start_time}</td>
-                <td>{timesheet.end_time}</td>
-                <td>{timesheet.total_hours}</td>
-                <td>{formatTimestamp(timesheet.timestamp)}</td>{" "}
-                {/* Format and display timestamp */}
-                <td>{timesheet.comments}</td>
-                <td>{timesheet.lead_approval}</td>
-                <td>
-                  {timesheet.manager_approval === "pending" ? (
-                    <>
-                      <button
-                        className="approve-button"
-                        onClick={() => handleApproval(timesheet.id, "approved")}
-                      >
-                        Approve
-                      </button>
-                      <button
-                        className="reject-button"
-                        onClick={() => handleApproval(timesheet.id, "rejected")}
-                      >
-                        Reject
-                      </button>
-                    </>
-                  ) : (
-                    timesheet.manager_approval
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <div className="pagination">
+      <div className="manager-popup-content">
+        {currentPopupData.map((timesheet) => (
+          <div className="manager-card" key={timesheet.id}>
+            <p>
+              <strong>Employee ID:</strong> {timesheet.emp_id || "N/A"}
+            </p>
+            <p>
+              <strong>Employee Name:</strong> {timesheet.emp_name || "N/A"}
+            </p>
+            <p>
+              <strong>Project Name:</strong> {timesheet.project_name}
+            </p>
+            <p>
+              <strong>Start Time:</strong> {timesheet.start_time}
+            </p>
+            <p>
+              <strong>End Time:</strong> {timesheet.end_time}
+            </p>
+            <p>
+              <strong>Total Hours:</strong> {timesheet.total_hours}
+            </p>
+            <p>
+              <strong>Timestamp:</strong> {formatTimestamp(timesheet.timestamp)}
+            </p>
+            <p>
+              <strong>Comments:</strong> {timesheet.comments}
+            </p>
+            <p>
+              <strong>Lead Approval:</strong>{" "}
+              {timesheet.lead_approval || "pending"}
+            </p>
+            <p>
+              <strong>Manager Approval:</strong>{" "}
+              {timesheet.manager_approval || "pending"}
+            </p>
+            {timesheet.manager_approval === "pending" && (
+              <div className="manager-approval-buttons">
+                <button
+                  className="manager-approve-button"
+                  onClick={() => handleApproval(timesheet.id, "approved")}
+                >
+                  Approve
+                </button>
+                <button
+                  className="manager-reject-button"
+                  onClick={() => handleApproval(timesheet.id, "rejected")}
+                >
+                  Reject
+                </button>
+              </div>
+            )}
+          </div>
+        ))}
+        <div className="manager-popup-controls">
           <button
-            onClick={() =>
-              setCurrentPage((prevPage) => Math.max(prevPage - 1, 1))
-            }
-            disabled={currentPage === 1}
+            onClick={() => handlePopupPageChange(currentPopupPage - 1)}
+            disabled={currentPopupPage === 1}
           >
             &lt;
           </button>
           <span>
-            Page {currentPage} of{" "}
-            {Math.ceil(filteredTimesheets.length / itemsPerPage)}
+            Page {currentPopupPage} of{" "}
+            {Math.ceil(popupData.length / itemsPerPopupPage)}
           </span>
           <button
-            onClick={() =>
-              setCurrentPage((prevPage) =>
-                Math.min(
-                  prevPage + 1,
-                  Math.ceil(filteredTimesheets.length / itemsPerPage)
-                )
-              )
-            }
+            onClick={() => handlePopupPageChange(currentPopupPage + 1)}
             disabled={
-              currentPage ===
-              Math.ceil(filteredTimesheets.length / itemsPerPage)
+              currentPopupPage ===
+              Math.ceil(popupData.length / itemsPerPopupPage)
             }
           >
             &gt;
@@ -201,28 +182,71 @@ const ManagerPage = () => {
     );
   };
 
+  const renderDateGrid = () => {
+    const indexOfLastDate = currentPage * itemsPerPage;
+    const indexOfFirstDate = indexOfLastDate - itemsPerPage;
+    const currentDates = dates.slice(indexOfFirstDate, indexOfLastDate);
+
+    return (
+      <>
+        <div className="manager-date-grid">
+          {currentDates.map((date, index) => (
+            <div
+              className="manager-date-box"
+              key={index}
+              onClick={() => handleDateClick(date)}
+            >
+              {date}
+            </div>
+          ))}
+        </div>
+        <div className="manager-main-pagination">
+          <button
+            onClick={() => handleMainPageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+          {/* <span>
+            Page {currentPage} of {Math.ceil(dates.length / itemsPerPage)}
+          </span> */}
+          <button
+            onClick={() => handleMainPageChange(currentPage + 1)}
+            disabled={currentPage === Math.ceil(dates.length / itemsPerPage)}
+          >
+            Next
+          </button>
+        </div>
+      </>
+    );
+  };
+
   return (
-    <div className="managerpage-container">
-      <h1>Hello, Manager</h1>
-      <button className="logoutbutton" onClick={handleLogout}>
-        <FaSignOutAlt /> {/* Logout icon */}
-      </button>
-      <div className="filter-container">
-        <div className="filter-box">
+    <div className="manager-content">
+      <div className="manager-inner-content">
+        <h1>Hello, Manager</h1>
+        <div className="search-container">
           <input
-            id="employee-id-filter"
-            type="text"
-            value={employeeIdFilter}
-            onChange={handleEmployeeIdChange}
-            placeholder="Enter Employee ID"
+            type="date"
+            placeholder="Search by date"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="search-bar"
           />
+          <button className="show-all-btn" onClick={() => setSearchQuery("")}>
+            Show All
+          </button>
         </div>
-        <div className="date-selector">
-          <input type="date" onChange={handleDateChange} />
-          <button onClick={handleShowAll}>Show All</button>
-        </div>
+        {renderDateGrid()}
+        {showPopup && (
+          <div className="manager-popup">
+            <button className="manager-popup-close" onClick={handleClosePopup}>
+              X
+            </button>
+            {renderPopupCards()}
+          </div>
+        )}
       </div>
-      {renderTimesheetDetails()}
     </div>
   );
 };

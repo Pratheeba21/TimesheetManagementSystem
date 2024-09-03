@@ -4,6 +4,7 @@ import {
   FaListAlt,
   FaSignOutAlt,
   FaProjectDiagram,
+  FaUsers, // Import new icon
 } from "react-icons/fa";
 import "./ManagerSidebar.css";
 import companyLogo from "../assets/company-logo.png"; // Import the company logo image
@@ -19,7 +20,8 @@ const ManagerSidebar = ({ setActiveComponent }) => {
 
   return (
     <div className="manager-sidebar">
-      <img src={companyLogo} alt="Company Logo" className="company-logo" /> {/* Company logo */}
+      <img src={companyLogo} alt="Company Logo" className="company-logo" />{" "}
+      {/* Company logo */}
       <h2>Manager Dashboard</h2>
       <ul>
         <li onClick={() => setActiveComponent("home")}>
@@ -30,6 +32,11 @@ const ManagerSidebar = ({ setActiveComponent }) => {
         </li>
         <li onClick={() => setActiveComponent("add-project")}>
           <FaProjectDiagram className="icon" /> Add Project
+        </li>
+        <li onClick={() => setActiveComponent("employee-info")}>
+          {" "}
+          {/* New item for EmployeeInfo */}
+          <FaUsers className="icon" /> Employee Info
         </li>
         <li onClick={handleLogout}>
           <FaSignOutAlt className="icon" /> Logout

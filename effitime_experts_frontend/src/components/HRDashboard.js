@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
-import HRSidebar from "./HRSidebar"; // Make sure to create this file
-import HRHome from "./HRHome"; // Assuming this component can be reused or you can create a separate one for HR
-import EmployeeDetails from "./EmployeeDetails"; // Import the EmployeeDetails component
-import "./HRDashboard.css"; // Make sure to create this file for HR dashboard styling
+import HRSidebar from "./HRSidebar"; // Sidebar with updated menu
+import HRHome from "./HRHome"; // HR-specific Home component
+import EmployeeDetails from "./EmployeeDetails"; // Employee Details component
+import EmployeeInfo from "./EmployeeInfo"; // Employee Info component
+import EmployeeTimesheetDetails from "./EmployeeTimesheetDetails"; // Employee Timesheet component
+import "./HRDashboard.css"; // HR dashboard styling
 
 const HRDashboard = () => {
   document.title = "Dashboard | HR"; // Set the document title
@@ -20,9 +22,13 @@ const HRDashboard = () => {
   const renderContent = () => {
     switch (activeComponent) {
       case "home":
-        return <HRHome />; // You might want to create an HR-specific Home component
+        return <HRHome />; // HR-specific Home component
       case "employee-details":
-        return <EmployeeDetails />; // Ensure this component is implemented
+        return <EmployeeDetails />; // Employee Details component
+      case "employee-info":
+        return <EmployeeInfo />; // Employee Info component
+      case "employee-timesheet-details":
+        return <EmployeeTimesheetDetails />; // Employee Timesheet component
       default:
         return <HRHome />; // Default fallback
     }

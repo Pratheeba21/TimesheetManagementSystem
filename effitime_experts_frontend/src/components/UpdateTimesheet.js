@@ -243,15 +243,7 @@ function UpdateTimesheet() {
                                     required
                                 />
                             </label> */}
-                            <label>
-                                Project Module:
-                                <input
-                                    type="text"
-                                    value={projectModule}
-                                    onChange={(e) => setProjectModule(e.target.value)}
-                                    required
-                                />
-                            </label>
+                            
                             <label>
                                 Start Time:
                                 <input

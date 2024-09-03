@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Employee, Timesheet, Project
+from .models import Employee, Timesheet, Project, Module
 from django.contrib.auth.hashers import make_password
 
 class EmployeeAdmin(admin.ModelAdmin):
@@ -16,21 +16,16 @@ class TimesheetAdmin(admin.ModelAdmin):
     list_filter = ('date', 'project_name', 'emp')
     search_fields = ('project_name', 'emp__emp_name', 'emp__emp_id')
 
-    def formfield_for_foreignkey(self, db_field, request, **kwargs):
-        if db_field.name == 'emp':
-            kwargs['queryset'] = Employee.objects.filter(person_status='Employee')
-        return super().formfield_for_foreignkey(db_field, request, **kwargs)
-
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ('emp', 'project_name')  # Remove 'status' and 'timestamp'
-    list_filter = ('emp',)  # Only filter by employee
+    list_display = ('emp', 'project_name')
+    list_filter = ('emp',)
     search_fields = ('project_name', 'emp__emp_name', 'emp__emp_id')
 
-    def formfield_for_foreignkey(self, db_field, request, **kwargs):
-        if db_field.name == 'emp':
-            kwargs['queryset'] = Employee.objects.filter(person_status='Employee')
-        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+class ModuleAdmin(admin.ModelAdmin):
+    list_display = ('emp_id', 'module_name')
+    search_fields = ('module_name', 'emp_id__emp__emp_name', 'emp_id__emp__emp_id')
 
 admin.site.register(Employee, EmployeeAdmin)
 admin.site.register(Timesheet, TimesheetAdmin)
 admin.site.register(Project, ProjectAdmin)
+admin.site.register(Module, ModuleAdmin)

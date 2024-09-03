@@ -5,15 +5,36 @@ import "./LeadPage.css";
 const LeadPage = () => {
   document.title = "ViewTimesheet | Lead";
   const [timesheets, setTimesheets] = useState([]);
-  const [filteredTimesheets, setFilteredTimesheets] = useState([]);
+  const [dates, setDates] = useState([]);
   const [selectedDate, setSelectedDate] = useState(null);
-  const [employeeId, setEmployeeId] = useState(""); // State for Employee ID filter
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 5;
+  const [popupData, setPopupData] = useState([]);
+  const [showPopup, setShowPopup] = useState(false);
+  const [currentPopupPage, setCurrentPopupPage] = useState(1);
+  const [currentMainPage, setCurrentMainPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const itemsPerPopupPage = 6;
+  const itemsPerMainPage = 16;
 
   useEffect(() => {
     fetchTimesheets();
   }, []);
+
+  useEffect(() => {
+    if (searchQuery === "") {
+      setDates(Array.from(new Set(timesheets.map((t) => t.date))));
+    } else {
+      setDates(
+        Array.from(
+          new Set(
+            timesheets
+              .filter((t) => t.date.includes(searchQuery))
+              .map((t) => t.date)
+          )
+        )
+      );
+    }
+    setCurrentMainPage(1); // Reset to the first page on search
+  }, [searchQuery, timesheets]);
 
   const fetchTimesheets = async () => {
     try {
@@ -24,10 +45,20 @@ const LeadPage = () => {
         (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
       );
       setTimesheets(sortedTimesheets);
-      setFilteredTimesheets(sortedTimesheets);
+
+      // Extract unique dates
+      setDates(Array.from(new Set(sortedTimesheets.map((t) => t.date))));
     } catch (error) {
       console.error("Error fetching timesheets:", error);
     }
+  };
+
+  const handleDateClick = (date) => {
+    setSelectedDate(date);
+    const dataForDate = timesheets.filter((t) => t.date === date);
+    setPopupData(dataForDate);
+    setShowPopup(true);
+    setCurrentPopupPage(1);
   };
 
   const handleApproval = async (timesheetId, approvalStatus) => {
@@ -38,42 +69,29 @@ const LeadPage = () => {
           lead_approval: approvalStatus,
         }
       );
-      fetchTimesheets(); // Refresh timesheets after approval/rejection
+
+      setPopupData((prevData) =>
+        prevData.map((item) =>
+          item.id === timesheetId
+            ? { ...item, lead_approval: approvalStatus }
+            : item
+        )
+      );
     } catch (error) {
       console.error("Error updating timesheet:", error);
     }
   };
 
-  const handleDateChange = (e) => {
-    const dateValue = e.target.value;
-    const date = new Date(dateValue);
-
-    if (!isNaN(date.getTime())) {
-      const formattedDate = date.toISOString().split("T")[0];
-      setSelectedDate(formattedDate);
-      filterTimesheets(employeeId, formattedDate);
-    } else {
-      console.error("Invalid date value:", dateValue);
-    }
+  const handlePopupPageChange = (pageNumber) => {
+    setCurrentPopupPage(pageNumber);
   };
 
-  const handleEmployeeIdChange = (e) => {
-    const id = e.target.value;
-    setEmployeeId(id);
-    filterTimesheets(id, selectedDate);
+  const handleMainPageChange = (pageNumber) => {
+    setCurrentMainPage(pageNumber);
   };
 
-  const filterTimesheets = (id, date) => {
-    const filtered = timesheets.filter(
-      (t) => (!date || t.date === date) && (!id || t.emp_id === id)
-    );
-    setFilteredTimesheets(filtered);
-  };
-
-  const handleShowAll = () => {
-    setSelectedDate(null);
-    setEmployeeId("");
-    setFilteredTimesheets(timesheets);
+  const handleClosePopup = () => {
+    setShowPopup(false);
   };
 
   const formatTimestamp = (timestamp) => {
@@ -83,96 +101,79 @@ const LeadPage = () => {
     }`;
   };
 
-  const handlePageChange = (pageNumber) => {
-    setCurrentPage(pageNumber);
-  };
+  const renderPopupCards = () => {
+    if (!popupData.length) return <p>No timesheet details available</p>;
 
-  const renderTimesheetDetails = () => {
-    if (!filteredTimesheets.length) return <p>No entries available</p>;
-
-    // Pagination logic
-    const indexOfLast = currentPage * itemsPerPage;
-    const indexOfFirst = indexOfLast - itemsPerPage;
-    const currentTimesheets = filteredTimesheets.slice(
-      indexOfFirst,
-      indexOfLast
-    );
+    const indexOfLast = currentPopupPage * itemsPerPopupPage;
+    const indexOfFirst = indexOfLast - itemsPerPopupPage;
+    const currentPopupData = popupData.slice(indexOfFirst, indexOfLast);
 
     return (
-      <div className="timesheet-details">
-        <h3>
-          {selectedDate
-            ? `Timesheet Details for ${selectedDate}`
-            : "All Timesheet Entries"}
-        </h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Employee ID</th>
-              <th>Employee Name</th>
-              <th>Date</th>
-              <th>Project Name</th>
-              <th>Start Time</th>
-              <th>End Time</th>
-              <th>Total Hours</th>
-              <th>Timestamp</th>
-              <th>Comments</th>
-              <th>Lead Approval</th>
-            </tr>
-          </thead>
-          <tbody>
-            {currentTimesheets.map((timesheet) => (
-              <tr key={timesheet.id}>
-                <td>{timesheet.emp_id || "N/A"}</td>
-                <td>{timesheet.emp_name || "N/A"}</td>
-                <td>{timesheet.date}</td>
-                <td>{timesheet.project_name}</td>
-                <td>{timesheet.start_time}</td>
-                <td>{timesheet.end_time}</td>
-                <td>{timesheet.total_hours}</td>
-                <td>{formatTimestamp(timesheet.timestamp)}</td>
-                <td>{timesheet.comments}</td>
-                <td>
-                  {timesheet.lead_approval === "pending" ? (
-                    <>
-                      <button
-                        className="approve-button"
-                        onClick={() => handleApproval(timesheet.id, "approved")}
-                      >
-                        Approve
-                      </button>
-                      <button
-                        className="reject-button"
-                        onClick={() => handleApproval(timesheet.id, "rejected")}
-                      >
-                        Reject
-                      </button>
-                    </>
-                  ) : (
-                    timesheet.lead_approval
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {/* Pagination Controls */}
-        <div className="pagination-controls">
+      <div className="lead-popup-content">
+        {currentPopupData.map((timesheet) => (
+          <div className="lead-card" key={timesheet.id}>
+            <p>
+              <strong>Employee ID:</strong> {timesheet.emp_id || "N/A"}
+            </p>
+            <p>
+              <strong>Employee Name:</strong> {timesheet.emp_name || "N/A"}
+            </p>
+            <p>
+              <strong>Project Name:</strong> {timesheet.project_name}
+            </p>
+            <p>
+              <strong>Start Time:</strong> {timesheet.start_time}
+            </p>
+            <p>
+              <strong>End Time:</strong> {timesheet.end_time}
+            </p>
+            <p>
+              <strong>Total Hours:</strong> {timesheet.total_hours}
+            </p>
+            <p>
+              <strong>Timestamp:</strong> {formatTimestamp(timesheet.timestamp)}
+            </p>
+            <p>
+              <strong>Comments:</strong> {timesheet.comments}
+            </p>
+            <p>
+              <strong>Lead Approval:</strong>{" "}
+              {timesheet.lead_approval || "pending"}
+            </p>
+            {timesheet.lead_approval === "pending" && (
+              <div className="lead-approval-buttons">
+                <button
+                  className="lead-approve-button"
+                  onClick={() => handleApproval(timesheet.id, "approved")}
+                >
+                  Approve
+                </button>
+                <button
+                  className="lead-reject-button"
+                  onClick={() => handleApproval(timesheet.id, "rejected")}
+                >
+                  Reject
+                </button>
+              </div>
+            )}
+          </div>
+        ))}
+        <div className="lead-popup-controls">
           <button
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
+            onClick={() => handlePopupPageChange(currentPopupPage - 1)}
+            disabled={currentPopupPage === 1}
           >
             &lt;
           </button>
           <span>
-            Page {currentPage} of{" "}
-            {Math.ceil(filteredTimesheets.length / itemsPerPage)}
+            Page {currentPopupPage} of{" "}
+            {Math.ceil(popupData.length / itemsPerPopupPage)}
           </span>
           <button
-            onClick={() => handlePageChange(currentPage + 1)}
+            onClick={() => handlePopupPageChange(currentPopupPage + 1)}
             disabled={
-              currentPage ===
-              Math.ceil(filteredTimesheets.length / itemsPerPage)
+              currentPopupPage ===
+              Math.ceil(popupData.length / itemsPerPopupPage)
             }
           >
             &gt;
@@ -182,26 +183,67 @@ const LeadPage = () => {
     );
   };
 
+  const renderMainPageDates = () => {
+    const indexOfLast = currentMainPage * itemsPerMainPage;
+    const indexOfFirst = indexOfLast - itemsPerMainPage;
+    const currentDates = dates.slice(indexOfFirst, indexOfLast);
+
+    return currentDates.map((date, index) => (
+      <div
+        className="lead-date-box"
+        key={index}
+        onClick={() => handleDateClick(date)}
+      >
+        {date}
+      </div>
+    ));
+  };
+
   return (
     <div className="lead-content">
       <div className="lead-inner-content">
-        <h1>Hello, Lead </h1>
-        <div className="filter-container">
-          <div className="filter-box">
-            <input
-              id="employee-id"
-              type="text"
-              value={employeeId}
-              onChange={handleEmployeeIdChange}
-              placeholder="Enter Employee ID"
-            />
-          </div>
-          <div className="date-selector">
-            <input type="date" onChange={handleDateChange} />
-            <button onClick={handleShowAll}>Show All</button>
-          </div>
+        <h1>Hello, Lead</h1>
+        <div className="search-container">
+          <input
+            type="date"
+            placeholder="Search by date"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="search-bar"
+          />
+          <button className="show-all-btn" onClick={() => setSearchQuery("")}>
+            Show All
+          </button>
         </div>
-        {renderTimesheetDetails()}
+        <div className="lead-date-grid">{renderMainPageDates()}</div>
+        <div className="lead-main-pagination">
+          <button
+            onClick={() => handleMainPageChange(currentMainPage - 1)}
+            disabled={currentMainPage === 1}
+          >
+            Previous
+          </button>
+          {/* <span>
+            Page {currentMainPage} of{" "}
+            {Math.ceil(dates.length / itemsPerMainPage)}
+          </span> */}
+          <button
+            onClick={() => handleMainPageChange(currentMainPage + 1)}
+            disabled={
+              currentMainPage === Math.ceil(dates.length / itemsPerMainPage)
+            }
+          >
+            Next
+          </button>
+        </div>
+        {showPopup && (
+          <div className="lead-popup">
+            <button className="lead-popup-close" onClick={handleClosePopup}>
+              X
+            </button>
+            {renderPopupCards()}
+          </div>
+        )}
       </div>
     </div>
   );

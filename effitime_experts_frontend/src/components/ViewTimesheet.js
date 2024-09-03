@@ -1,30 +1,30 @@
 import React, { useState, useEffect } from "react";
 import timesheetService from "../services/timesheetService";
 import "./ViewTimesheet.css";
+import Modal from "react-modal";
 import { useAuth } from "../context/AuthContext";
 
 function ViewTimesheet() {
   document.title = "ViewTimesheet | Employee";
   const [timesheets, setTimesheets] = useState([]);
   const [filteredTimesheets, setFilteredTimesheets] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedTimesheet, setSelectedTimesheet] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const { empId } = useAuth();
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 5;
+  const itemsPerPage = 20;
+  const [searchDate, setSearchDate] = useState("");
 
   useEffect(() => {
-    console.log("Fetching timesheets for empId:", empId);
     loadTimesheets();
   }, [empId]);
 
   const loadTimesheets = async () => {
     try {
       const response = await timesheetService.getTimesheets();
-      console.log("Timesheets fetched:", response.data);
       const employeeTimesheets = response.data.filter(
         (t) => t.emp_id === empId
       );
-      console.log("Filtered timesheets:", employeeTimesheets);
       setTimesheets(employeeTimesheets);
       setFilteredTimesheets(employeeTimesheets);
     } catch (error) {
@@ -32,28 +32,18 @@ function ViewTimesheet() {
     }
   };
 
-  const handleDateChange = (e) => {
-    const inputDate = e.target.value;
-    if (inputDate) {
-      const date = new Date(inputDate);
-      if (!isNaN(date.getTime())) {
-        const formattedDate = date.toISOString().split("T")[0];
-        setSelectedDate(formattedDate);
-
-        const filtered = timesheets.filter((t) => t.date === formattedDate);
-        setFilteredTimesheets(filtered);
-      } else {
-        console.error("Invalid date value");
-        setFilteredTimesheets([]);
-      }
-    } else {
-      handleShowAll();
-    }
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
   };
 
-  const handleShowAll = () => {
-    setSelectedDate(null);
-    setFilteredTimesheets(timesheets);
+  const handleBoxClick = (timesheet) => {
+    setSelectedTimesheet(timesheet);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedTimesheet(null);
   };
 
   const formatTimestamp = (timestamp) => {
@@ -63,14 +53,26 @@ function ViewTimesheet() {
     }`;
   };
 
-  const handlePageChange = (pageNumber) => {
-    setCurrentPage(pageNumber);
+  const handleSearchDate = (e) => {
+    setSearchDate(e.target.value);
+    if (e.target.value === "") {
+      setFilteredTimesheets(timesheets);
+    } else {
+      const filtered = timesheets.filter((t) =>
+        t.date.includes(e.target.value)
+      );
+      setFilteredTimesheets(filtered);
+    }
   };
 
-  const renderTimesheetDetails = () => {
+  const handleShowAll = () => {
+    setSearchDate("");
+    setFilteredTimesheets(timesheets);
+  };
+
+  const renderTimesheetBoxes = () => {
     if (!filteredTimesheets.length) return <p>No entries available</p>;
 
-    // Pagination logic
     const indexOfLast = currentPage * itemsPerPage;
     const indexOfFirst = indexOfLast - itemsPerPage;
     const currentTimesheets = filteredTimesheets.slice(
@@ -79,66 +81,16 @@ function ViewTimesheet() {
     );
 
     return (
-      <div className="timesheet-detailss">
-        <h2>
-          {selectedDate
-            ? `Timesheet Details for ${selectedDate}`
-            : "All Timesheet Entries"}
-        </h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Employee Name</th>
-              <th>Project Name</th>
-              <th>Start Time</th>
-              <th>End Time</th>
-              <th>Total Hours</th>
-              <th>Timestamp</th>
-              <th>Comments</th>
-              <th>Lead Approval</th>
-              <th>Manager Approval</th>
-            </tr>
-          </thead>
-          <tbody>
-            {currentTimesheets.map((entry, idx) => (
-              <tr key={idx}>
-                <td>{entry.date}</td>
-                <td>{entry.emp_name}</td>
-                <td>{entry.project_name}</td>
-                <td>{entry.start_time}</td>
-                <td>{entry.end_time}</td>
-                <td>{entry.total_hours}</td>
-                <td>{formatTimestamp(entry.timestamp)}</td>
-                <td>{entry.comments}</td>
-                <td>{entry.lead_approval}</td>
-                <td>{entry.manager_approval}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {/* Pagination Controls */}
-        <div className="pagination-controls">
-          <button
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
+      <div className="timesheet-boxes">
+        {currentTimesheets.map((entry, idx) => (
+          <div
+            key={idx}
+            className="timesheet-box"
+            onClick={() => handleBoxClick(entry)}
           >
-            &lt;
-          </button>
-          <span>
-            Page {currentPage} of{" "}
-            {Math.ceil(filteredTimesheets.length / itemsPerPage)}
-          </span>
-          <button
-            onClick={() => handlePageChange(currentPage + 1)}
-            disabled={
-              currentPage ===
-              Math.ceil(filteredTimesheets.length / itemsPerPage)
-            }
-          >
-            &gt;
-          </button>
-        </div>
+            {entry.date}
+          </div>
+        ))}
       </div>
     );
   };
@@ -146,11 +98,88 @@ function ViewTimesheet() {
   return (
     <div className="view-timesheet-container">
       <h2>Timesheet Entries</h2>
-      <div className="date-selector">
-        <input type="date" onChange={handleDateChange} />
-        <button onClick={handleShowAll}>Show All</button>
+      <div className="search-container">
+        <input
+          type="date"
+          value={searchDate}
+          onChange={handleSearchDate}
+          className="search-bar"
+        />
+        <button onClick={handleShowAll} className="show-all-btn">
+          Show All
+        </button>
       </div>
-      {renderTimesheetDetails()}
+      {renderTimesheetBoxes()}
+      <div className="pagination-controls">
+        <button
+          onClick={() => handlePageChange(currentPage - 1)}
+          disabled={currentPage === 1}
+        >
+          Previous
+        </button>
+        {/* <span>
+          Page {currentPage} of{" "}
+          {Math.ceil(filteredTimesheets.length / itemsPerPage)}
+        </span> */}
+        <button
+          onClick={() => handlePageChange(currentPage + 1)}
+          disabled={
+            currentPage === Math.ceil(filteredTimesheets.length / itemsPerPage)
+          }
+        >
+          Next
+        </button>
+      </div>
+      {selectedTimesheet && (
+        <Modal
+          isOpen={isModalOpen}
+          onRequestClose={closeModal}
+          contentLabel="Timesheet Details"
+          className="timesheet-modal"
+          overlayClassName="timesheet-modal-overlay"
+        >
+          <h2>Timesheet Details for {selectedTimesheet.date}</h2>
+          <table>
+            <tbody>
+              <tr>
+                <td>Project Name:</td>
+                <td>{selectedTimesheet.project_name}</td>
+              </tr>
+              <tr>
+                <td>Start Time:</td>
+                <td>{selectedTimesheet.start_time}</td>
+              </tr>
+              <tr>
+                <td>End Time:</td>
+                <td>{selectedTimesheet.end_time}</td>
+              </tr>
+              <tr>
+                <td>Total Hours:</td>
+                <td>{selectedTimesheet.total_hours}</td>
+              </tr>
+              <tr>
+                <td>Timestamp:</td>
+                <td>{formatTimestamp(selectedTimesheet.timestamp)}</td>
+              </tr>
+              <tr>
+                <td>Comments:</td>
+                <td>{selectedTimesheet.comments}</td>
+              </tr>
+              <tr>
+                <td>Lead Approval:</td>
+                <td>{selectedTimesheet.lead_approval}</td>
+              </tr>
+              <tr>
+                <td>Manager Approval:</td>
+                <td>{selectedTimesheet.manager_approval}</td>
+              </tr>
+            </tbody>
+          </table>
+          <button onClick={closeModal} className="close-modal-btn">
+            Close
+          </button>
+        </Modal>
+      )}
     </div>
   );
 }

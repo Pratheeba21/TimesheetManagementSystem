@@ -1,27 +1,45 @@
-from rest_framework import status
+from rest_framework import status , generics
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from django.views import View
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404 ,render
 from django.contrib.auth.hashers import make_password, check_password
-from .models import Employee, Timesheet, Project
-from .serializers import EmployeeSerializer, TimesheetSerializer, ProjectSerializer, EmployeeListSerializer
+from .models import Employee, Timesheet, Project, Module
+from .serializers import EmployeeSerializer, TimesheetSerializer, ProjectSerializer, EmployeeListSerializer, ModuleSerializer, EmployeeDetailWithProjectAndModuleSerializer
 
 class RegisterView(APIView):
     def post(self, request):
-        data = request.data
+        employees = request.data
+        
+        # Check if the input is a list of employees
+        if not isinstance(employees, list):
+            return Response({"error": "Expected a list of employees"}, status=status.HTTP_400_BAD_REQUEST)
 
-        if data.get('password') != data.get('confirm_password'):
-            return Response({"error": "Passwords do not match"}, status=status.HTTP_400_BAD_REQUEST)
+        responses = []
 
-        data['password'] = make_password(data['password'])
-        serializer = EmployeeSerializer(data=data)
+        for data in employees:
+            # Check if passwords match
+            if data.get('password') != data.get('confirm_password'):
+                responses.append({"emp_id": data.get('emp_id'), "error": "Passwords do not match"})
+                continue
 
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+            # Hash the password
+            data['password'] = make_password(data['password'])
+
+            # Serialize the data
+            serializer = EmployeeSerializer(data=data)
+
+            # Check if the data is valid
+            if serializer.is_valid():
+                serializer.save()
+                responses.append({"emp_id": data.get('emp_id'), "status": "success"})
+            else:
+                responses.append({"emp_id": data.get('emp_id'), "errors": serializer.errors})
+
+        # Return a multi-status response
+        return Response(responses, status=status.HTTP_207_MULTI_STATUS)
+
 
 # class RegisterView1(APIView):
 #     def post(self, request):
@@ -165,12 +183,12 @@ class ProjectListView(APIView):
         serializer = ProjectSerializer(data=data)
         if serializer.is_valid():
             serializer.save()
-            # Return only emp_id and project_name in the response
             return Response({
                 'emp_id': serializer.data['emp_id'],
                 'project_name': serializer.data['project_name']
             }, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
 
 class EmployeeListView(APIView):
     def get(self, request, *args, **kwargs):
@@ -186,3 +204,36 @@ class HRTimeSheetView(APIView):
         timesheets = Timesheet.objects.filter(emp_id=emp_id)
         serializer = TimesheetSerializer(timesheets, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
+    
+
+
+
+# class ModuleListView(generics.ListCreateAPIView):
+#     queryset = Module.objects.all()
+#     serializer_class = ModuleSerializer
+
+class ModuleListView(APIView):
+    def get(self, request):
+        modules = Module.objects.all()
+        serializer = ModuleSerializer(modules, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def post(self, request):
+        data = request.data
+        serializer = ModuleSerializer(data=data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response({
+                'employee_id': serializer.data['emp_id'],
+                'employee_name': serializer.data['emp_name'],
+                'module_name': serializer.data['module_name'],
+            }, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+
+class EmployeeDetailWithProjectAndModuleView(generics.ListAPIView):
+    serializer_class = EmployeeDetailWithProjectAndModuleSerializer
+
+    def get_queryset(self):
+        return Employee.objects.all()

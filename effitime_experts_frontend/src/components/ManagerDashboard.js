@@ -1,9 +1,9 @@
-// ManagerDashboard.js
 import React, { useState, useEffect } from "react";
 import ManagerSidebar from "./ManagerSidebar";
 import ManagerHome from "./ManagerHome";
 import ManagerPage from "./ManagerPage";
 import ManagerAddProject from "./ManagerAddProject";
+import EmployeeInfo from "./EmployeeInfo"; // Import EmployeeInfo
 import "./ManagerDashboard.css";
 
 const ManagerDashboard = () => {
@@ -26,7 +26,9 @@ const ManagerDashboard = () => {
       case "view-timesheet":
         return <ManagerPage />;
       case "add-project":
-        return <ManagerAddProject />; // Render ManagerAddProject when "Add Project" is selected
+        return <ManagerAddProject />;
+      case "employee-info": // New case for EmployeeInfo
+        return <EmployeeInfo />;
       default:
         return <ManagerHome />; // Default to ManagerHome if the activeComponent is not recognized
     }

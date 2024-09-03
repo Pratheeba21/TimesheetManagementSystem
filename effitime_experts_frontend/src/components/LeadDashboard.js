@@ -2,17 +2,17 @@ import React, { useState, useEffect } from "react";
 import LeadSidebar from "./LeadSidebar";
 import Home from "./Home";
 import LeadPage from "./LeadPage";
+import LeadAddModule from "./LeadAddModule";
+import EmployeeInfo from "./EmployeeInfo";
 import "./LeadDashboard.css";
 
 const LeadDashboard = () => {
   document.title = "Dashboard | Lead";
 
-  // Retrieve the active component from localStorage, default to "home"
   const [activeComponent, setActiveComponent] = useState(() => {
     return localStorage.getItem("leadActiveComponent") || "home";
   });
 
-  // Save the active component to localStorage whenever it changes
   useEffect(() => {
     localStorage.setItem("leadActiveComponent", activeComponent);
   }, [activeComponent]);
@@ -23,6 +23,10 @@ const LeadDashboard = () => {
         return <Home />;
       case "view-timesheet":
         return <LeadPage />;
+      case "add-module":
+        return <LeadAddModule />;
+      case "employee-info":
+        return <EmployeeInfo />;
       default:
         return <Home />;
     }

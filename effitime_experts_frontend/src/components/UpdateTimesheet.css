@@ -200,13 +200,13 @@ body {
     padding: 15px;
     z-index: 1000;
     display: none;
-    width: 300px; /* Increased width for balanced space */
+    width:240px; /* Increased width for balanced space */
     box-sizing: border-box; /* Ensure padding is included in width */
 }
 
 .popup.show {
     display: block;
-    padding-left: 550px;
+    padding-left: 450px;
 }
 .date-cell.locked {
     background-color: #ccc;
@@ -267,21 +267,29 @@ body {
 
 .hover-popup {
     position:fixed;
-    top: 2px;
-    right: 2px;
-    background-color: #EEEEEE;
-    padding: 1px;
-    border-radius: 5px;
-    border-style:groove;
-    border-color: #201E43;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    top: 10px;
+    right: 400px;
+    background-color: #125480;
+    color: #FFFFFF;
+    padding: 10px;
+    border-radius: 8px;
+    /* border-style:groove; */
+    /* border-color: #134B70; */
+    /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
     z-index: 1000;
-    height: 220px;
+    height: 230px;
     font-size:12px;
 }
 
 .hover-popup p {
     margin-bottom: 5px;
+    color: #FFFFFF;
+}
+
+.hover-popup h3{
+    margin-bottom: 20px;
+  text-align: center;
+  color: #508C9B;
 }
 
 .date-cell-container:hover .hover-popup {

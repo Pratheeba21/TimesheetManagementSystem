@@ -17,8 +17,9 @@ const Sidebar = () => {
   return (
     <div className="sidebar">
       <div className="employee-info">
-        <img src={companyLogo} alt="Company Logo" className="companyy-logo" /> {/* Company logo */}
-        <h3>Employee ID: {empId}</h3>
+        <img src={companyLogo} alt="Company Logo" className="companyy-logo" />{" "}
+        {/* Company logo */}
+        <h2>Employee ID: {empId}</h2>
       </div>
       <ul>
         <li>
@@ -36,12 +37,16 @@ const Sidebar = () => {
             <FaListAlt className="icon" /> View Timesheet
           </Link>
         </li>
+        <li><div onClick={handleLogout} className="sidebar-link">
+          <FaSignOutAlt className="icon" /> Logout
+          </div>
+        </li>
       </ul>
-      <div className="employee-info">
+      {/* <div className="employee-info">
         <button className="logout-button" onClick={handleLogout}>
           <FaSignOutAlt /> Logout
         </button>
-      </div>
+      </div> */}
     </div>
   );
 };

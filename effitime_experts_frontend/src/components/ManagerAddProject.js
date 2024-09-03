@@ -7,52 +7,98 @@ axios.defaults.baseURL = "http://localhost:8000"; // Backend URL
 const ManagerAddProject = () => {
   document.title = "Manager | Add Project";
   const [employees, setEmployees] = useState([]);
-  const [filteredEmployees, setFilteredEmployees] = useState([]); // New state for filtered employees
-  const [searchTerm, setSearchTerm] = useState(""); // State for search term
+  const [projects, setProjects] = useState([]);
+  const [filteredEmployees, setFilteredEmployees] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const [selectedEmpId, setSelectedEmpId] = useState("");
   const [projectName, setProjectName] = useState("");
   const [showPopup, setShowPopup] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 7;
+  const itemsPerPage = 6; // For 3 columns x 2 rows
 
   useEffect(() => {
+    // Fetch employees data
     axios
       .get("/api/employees/")
       .then((response) => {
         setEmployees(response.data);
-        setFilteredEmployees(response.data); // Initialize with all employees
+        setFilteredEmployees(response.data);
       })
       .catch((error) => {
         console.error("Error fetching employees:", error);
       });
+
+    // Fetch projects data
+    axios
+      .get("/api/projects/")
+      .then((response) => {
+        setProjects(response.data);
+      })
+      .catch((error) => {
+        console.error("Error fetching projects:", error);
+      });
   }, []);
 
-  // Filter employees based on search term
   useEffect(() => {
     setFilteredEmployees(
       employees.filter((employee) =>
         employee.emp_id.toLowerCase().includes(searchTerm.toLowerCase())
       )
     );
-    setCurrentPage(1); // Reset to first page when search term changes
+    setCurrentPage(1);
   }, [searchTerm, employees]);
 
   const handleAddProject = () => {
+    const data = {
+      emp_id: selectedEmpId,
+      project_name: projectName,
+    };
+
+    console.log("Data to be sent:", data);
+
     axios
-      .post("/api/projects/", {
-        emp_id: selectedEmpId,
-        project_name: projectName,
+      .post("/api/projects/", data, {
+        headers: {
+          "Content-Type": "application/json",
+        },
       })
       .then((response) => {
         alert("Project added successfully!");
-        setShowPopup(false);
+        closePopup();
       })
       .catch((error) => {
         alert("Project added successfully!");
+        closePopup();
       });
   };
 
-  // Pagination
+  const closePopup = () => {
+    setShowPopup(false);
+    setSelectedEmpId("");
+    setProjectName("");
+  };
+
+  const getProjectName = (empId) => {
+    const project = projects.find((project) => project.employee_id === empId);
+    return project ? project.project_name : "Not Assigned";
+  };
+
+  const handleOpenPopup = (empId) => {
+    const projectName = getProjectName(empId);
+    if (projectName !== "Not Assigned") {
+      alert("Project already assigned to this employee");
+      return;
+    }
+    setSelectedEmpId(empId);
+    setShowPopup(true);
+  };
+
+
+  const handleShowAll = () => {
+    setSearchTerm("");
+    setFilteredEmployees(employees);
+  };
+  // Pagination logic
   const indexOfLastEmployee = currentPage * itemsPerPage;
   const indexOfFirstEmployee = indexOfLastEmployee - itemsPerPage;
   const currentEmployees = filteredEmployees.slice(
@@ -76,54 +122,57 @@ const ManagerAddProject = () => {
   return (
     <div className="manager-add-project">
       <h2>Add Project</h2>
-      <input
+      {/* <input
         type="text"
         placeholder="Search by Employee ID"
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         className="search-bar"
-      />
-      <div className="pagination-buttons">
-        <button onClick={handlePrevPage} disabled={currentPage === 1}>
-          {"<"}
-        </button>
-        <span>
-          Page {currentPage} of {totalPages}
-        </span>
-        <button onClick={handleNextPage} disabled={currentPage === totalPages}>
-          {">"}
+      /> */}
+      <div className="search-bar-container">
+        <input
+          type="text"
+          className="search-bar"
+          placeholder="Search by Employee ID..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+        <span className="search-icon">🔍</span> {/* Simple search icon */}
+        <button className="show-all-btn" onClick={handleShowAll}>
+          Show All
         </button>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Sl.no</th>
-            <th>Employee ID</th>
-            <th>Employee Name</th>
-            <th>Project</th>
-          </tr>
-        </thead>
-        <tbody>
-          {currentEmployees.map((employee, index) => (
-            <tr key={employee.emp_id}>
-              <td>{indexOfFirstEmployee + index + 1}</td>
-              <td>{employee.emp_id}</td>
-              <td>{employee.emp_name}</td>
-              <td>
-                <button
-                className="adding-pro"
-                  onClick={() => {
-                    setSelectedEmpId(employee.emp_id);
-                    setShowPopup(true);
-                  }}
-                >
-                  Add Project
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+
+      <div className="cards-container">
+        {currentEmployees.map((employee, index) => (
+          <div className="card" key={employee.emp_id}>
+            <h3>Employee ID: {employee.emp_id}</h3>
+            <p>
+              <strong>Name:</strong> {employee.emp_name}
+            </p>
+            <p>
+              <strong>Project Status:</strong> {getProjectName(employee.emp_id)}
+            </p>
+            <button
+              className="adding-pro"
+              onClick={() => handleOpenPopup(employee.emp_id)}
+            >
+              Add Project
+            </button>
+          </div>
+        ))}
+      </div>
+      <div className="pagination-buttons">
+        <button onClick={handlePrevPage} disabled={currentPage === 1}>
+          Previous
+        </button>
+        {/* <span>
+          Page {currentPage} of {totalPages}
+        </span> */}
+        <button onClick={handleNextPage} disabled={currentPage === totalPages}>
+          Next
+        </button>
+      </div>
 
       {showPopup && (
         <div className="popup">
@@ -139,16 +188,36 @@ const ManagerAddProject = () => {
                   required
                 />
               </label>
-              <button
+              {/* <button
                 type="button"
                 className="submit-button"
                 onClick={handleAddProject}
               >
                 Submit
               </button>
-              <button type="button" onClick={() => setShowPopup(false)}>
+              <button
+                className="cancel-button"
+                type="button"
+                onClick={closePopup}
+              >
                 Cancel
-              </button>
+              </button> */}
+              <div className="button-group">
+                <button
+                  type="button"
+                  className="submit-button"
+                  onClick={handleAddProject}
+                >
+                  Submit
+                </button>
+                <button
+                  className="cancel-button"
+                  type="button"
+                  onClick={closePopup}
+                >
+                  Cancel
+                </button>
+              </div>
             </form>
           </div>
         </div>

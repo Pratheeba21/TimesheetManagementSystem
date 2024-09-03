@@ -1,203 +1,222 @@
 /* General Styles */
 body {
-    background-color: #081028; /* Dark background for the page */
+  background-color: #081028; /* Dark background for the page */
 }
 
-.managerpage-container {
-    width: 90%; /* Increased width */
-    max-width: 1200px; /* Optional: set a maximum width */
-    margin: 0 auto;
-    padding: 15px; /* Reduced padding to decrease height */
-    background-color: #FFFFFF; /* Background color for the container */
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    position: relative; /* Required for absolute positioning of the logout button */
-    margin-top: -10px;
+.manager-content {
+  width: 93%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px;
+  background-color: #081028; /* Dark background for the container */
+  border-radius: 8px;
+  position: relative;
+  margin-top: -15px;
+  margin-left: 20px;
+}
+
+.manager-inner-content {
+  /* White background for the inner box */
+  border-radius: 8px;
+  /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+  padding: 10px;
 }
 
 /* Heading */
-h1 {
-    color: #201E43; /* Heading color */
-    margin-bottom: 2px; /* Reduced margin-bottom to decrease height */
+.manager-inner-content h1 {
+  color: #FFFFFF;
+  margin-bottom: 20px;
+  text-align: center;
 }
 
-/* Filter Container */
-.filter-container {
+/* Search Bar */
+.search-container {
     display: flex;
-    align-items: center;
-    margin-bottom: 15px; /* Reduced margin-bottom to decrease height */
-    gap: 20px; /* Space between filters */
+    justify-content: center;
+    margin-bottom: 20px;
 }
 
-/* Employee ID Filter */
-.filter-box {
-    display: flex;
-    flex-direction: column;
-    margin-top: 0px;
-}
-
-
-.filter-box input {
+.search-bar {
     padding: 8px;
-    border: 1px solid #CCCCCC;
-    border-radius: 4px;
     font-size: 16px;
-}
-
-/* Date Selector */
-.date-selector {
-    display: flex;
-    align-items: center;
-}
-
-.date-selector input {
-    padding: 8px;
-    border: 1px solid #CCCCCC;
+    border: 1px solid #508C9B;
     border-radius: 4px;
-    font-size: 16px;
     margin-right: 10px;
-    margin-top: 11px;
+    background-color: #021526;
+    color: #FFFFFF;
 }
 
-.date-selector button {
+.show-all-btn {
     padding: 8px 16px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    background-color: #508C9B; /* Button background color */
+    background-color: #508C9B;
     color: #FFFFFF;
-    font-size: 16px;
-    transition: background-color 0.3s;
-    margin-top: 20px;
-}
-
-.date-selector button:hover {
-    background-color: #1F8A8A; /* Darker shade on hover */
-}
-
-/* Timesheet Details Table */
-.timesheet-details {
-    margin-top: -15px; /* Reduced margin-top to decrease height */
-}
-.timesheet-details h3{
-    color: #000000;
-    text-align: center;
-}
-
-.timesheet-details table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: -5px; /* Reduced margin-bottom to decrease height */
-    font-size: smaller;
-}
-
-.timesheet-details th, .timesheet-details td {
-    border: 1px solid #EEEEEE; /* Border color */
-    text-align: left;
-    padding: 8px;
-}
-
-.timesheet-details th {
-    background-color: #201E43; /* Header background color */
-    color: #FFFFFF;
-}
-
-.timesheet-details tr:nth-child(even) {
-    background-color: #F9F9F9; /* Alternate row color */
-}
-
-.timesheet-details tr:hover {
-    background-color: #E0E0E0; /* Hover color */
-}
-
-/* Logout Button */
-.logoutbutton {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 40px; /* Size of the circle */
-    height: 40px; /* Size of the circle */
-    background-color: #000000; /* Set background color to black */
     border: none;
-    border-radius: 50%;
+    border-radius: 25px;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff; /* Icon color */
-    font-size: 20px;
     transition: background-color 0.3s;
 }
 
-.logoutbutton:hover {
-    background-color: #ff0000; /* Slight background on hover */
+.show-all-btn:hover {
+    background-color: #1F8A8A;
 }
 
-
-/* Pagination Styles */
-.pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 15px;
+/* Date Grid */
+.manager-date-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columns */
+  gap: 15px;
+  justify-items: center;
+  max-width: 800px; /* Adjust as needed to fit the grid */
+  margin: 0 auto;   /* Center the grid horizontally */
 }
 
-.pagination button {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    background-color: #508C9B; /* Button background color */
-    color: #FFFFFF;
-    font-size: 16px;
-    margin: 0 10px;
-    transition: background-color 0.3s;
+.manager-date-box {
+  background-color: #134B70;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  width: 120px;
+  height: 30px;  /* Adjusted height for better visibility */
+  cursor: pointer;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
 }
 
-.pagination button:disabled {
-    background-color: #CCCCCC; /* Disabled button color */
-    cursor: not-allowed;
+.manager-date-box:hover {
+  transform: translateY(-5px);
+  background-color: #508C9B;
 }
 
-.pagination button:hover:not(:disabled) {
-    background-color: #1F8A8A; /* Darker shade on hover */
+/* Popup Styles */
+.manager-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 1000px;
+  max-height: 600px;
+  background: #06467e;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  overflow-y: auto;
+  z-index: 1000; /* Ensures the popup is above other content */
 }
 
-.pagination span {
-    font-size: 16px;
-    margin: 0 10px;
+.manager-popup-close {
+  background-color: #FF0000;
+  color: #FFFFFF;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 10px;
 }
 
-
-/* Manager Approval Buttons */
-.approve-button {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    background-color: #508C9B; /* Approve button background color */
-    color: #FFFFFF;
-    font-size: 16px;
-    transition: background-color 0.3s;
-    width: 100px;
+.manager-popup-close:hover {
+  background-color: darkred;
 }
 
-.approve-button:hover {
-    background-color: #1F8A8A; /* Darker shade on hover */
+.manager-popup-content {
+  margin-top: 40px; /* Space for the close button */
+  background: #06467e;
 }
 
-.reject-button {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    background-color: red; /* Reject button background color */
-    color: #FFFFFF;
-    font-size: 16px;
-    transition: background-color 0.3s;
-    width: 100px;
+.manager-card {
+  width: 250px;
+  height: 300px;
+  background-color: #3fe8ee;
+  border: 1px solid #3fe8ee;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 10px;
+  display: inline-block;
+  vertical-align: top;
+  box-shadow: 0 2px 4px rgba(67, 247, 253, 0.1);
 }
 
-.reject-button:hover {
-    background-color: darkred; /* Darker shade on hover */
+.manager-card p {
+  margin: 0 0 5px 0;
+}
+
+.manager-approval-buttons {
+  margin-top: 10px;
+}
+
+.manager-approve-button, .manager-reject-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-right: 5px;
+  display: inline-block;
+}
+
+.manager-approve-button {
+  background-color: #508C9B;
+  color: #FFFFFF;
+}
+
+.manager-approve-button:hover {
+  background-color: #1F8A8A;
+}
+
+.manager-reject-button {
+  background-color: #F05B5B;
+  color: #FFFFFF;
+}
+
+.manager-reject-button:hover {
+  background-color: #D94E4E;
+}
+
+.manager-popup-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.manager-popup-controls button {
+  background-color: #201E43;
+  color: #FFFFFF;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 0 5px;
+}
+
+.manager-popup-controls button:disabled {
+  background-color: #CCCCCC;
+  cursor: not-allowed;
+}
+
+/* ... Existing styles ... */
+
+/* Main Page Pagination */
+.manager-main-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.manager-main-pagination button {
+  background-color: #508C9B;
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 0 5px;
+}
+
+.manager-main-pagination button:disabled {
+  background-color: #33415c;
+  cursor: not-allowed;
 }

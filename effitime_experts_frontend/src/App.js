@@ -13,8 +13,9 @@ import Login from "./components/Login";
 import LeadDashboard from "./components/LeadDashboard";
 import EmployeeDetail from "./components/EmployeeDetails";
 import ManagerDashboard from "./components/ManagerDashboard";
-import ManagerAddProject from "./components/ManagerAddProject"; // Import ManagerAddProject
-import Sidebar from "./components/Sidebar"; // Import Sidebar
+import ManagerAddProject from "./components/ManagerAddProject";
+import LeadAddModule from "./components/LeadAddModule";
+import Sidebar from "./components/Sidebar";
 import HRDashboard from "./components/HRDashboard";
 import EmployeeTimesheetDetails from "./components/EmployeeTimesheetDetails";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -39,7 +40,7 @@ const Content = () => {
   // Only show the sidebar for employee-specific routes
   const showSidebar =
     empId &&
-    ["/dashboard", "/update-timesheet", "/view-timesheet","/employee-details"].includes(
+    ["/dashboard", "/update-timesheet", "/view-timesheet", "/employee-details"].includes(
       location.pathname
     );
 
@@ -48,10 +49,7 @@ const Content = () => {
       {showSidebar && <Sidebar />}
       <div className={showSidebar ? "content" : ""}>
         <Routes>
-          <Route
-            path="/"
-            element={<Navigate to={empId ? "/dashboard" : "/login"} />}
-          />
+          <Route path="/" element={<Navigate to={empId ? "/dashboard" : "/login"} />} />
           <Route path="/login" element={<Login />} />
           {empId && (
             <>
@@ -60,21 +58,13 @@ const Content = () => {
               <Route path="/view-timesheet" element={<ViewTimesheet />} />
               <Route path="/lead/*" element={<LeadDashboard />} />
               <Route path="/manager/*" element={<ManagerDashboard />} />
-              <Route
-                path="/manager-add-project"
-                element={<ManagerAddProject />}
-              />{" "}
-              <Route path="/hr/*" element={<HRDashboard />} /> {/* Add HR route */}
+              <Route path="/manager-add-project" element={<ManagerAddProject />} />
+              <Route path="/hr/*" element={<HRDashboard />} />
               <Route path="/employee-detail" element={<EmployeeDetail />} />
               <Route path="/employee-details/:empId" element={<EmployeeTimesheetDetails />} />
-              {/* Add ManagerAddProject route */}
-              
             </>
           )}
-          <Route
-            path="*"
-            element={<Navigate to={empId ? "/dashboard" : "/login"} />}
-          />
+          <Route path="*" element={<Navigate to={empId ? "/dashboard" : "/login"} />} />
         </Routes>
       </div>
     </>
